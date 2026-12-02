@@ -1,38 +1,38 @@
 import { useState, type ReactElement } from 'react';
 import { Menu, X } from 'lucide-react';
-import { NAV_ITEMS } from '../data/portfolio';
+import { buildWhatsappUrl, NAV_LINKS, siteConfig } from '../siteConfig';
+import { WhatsappIcon } from './WhatsappIcon';
 
 interface HeaderProps {
   activeSection: string;
-  onNavigate: (href: string, focusContact?: boolean) => void;
+  onNavigate: (href: string) => void;
 }
 
 export function Header({ activeSection, onNavigate }: HeaderProps): ReactElement {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const whatsappUrl = buildWhatsappUrl();
 
-  const handleLinkClick = (href: string) => {
+  const handleNavClick = (href: string) => {
     setMobileMenuOpen(false);
     onNavigate(href);
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#F5F1E9]/95 backdrop-blur-sm border-b border-[#E5DFD3]/70">
-      <div className="max-w-[1160px] mx-auto px-6 lg:px-10 h-16 flex items-center justify-between gap-8">
-        {/* Zone 1: Brand wordmark */}
+    <header className="sticky top-0 z-40 bg-[#F5F0E8]/95 backdrop-blur-sm border-b border-[#E5DFD3]">
+      <div className="max-w-[1180px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
         <a
-          href="#home"
+          href="#inicio"
           onClick={(e) => {
             e.preventDefault();
-            handleLinkClick('#home');
+            handleNavClick('#inicio');
           }}
-          className="font-serif text-lg font-semibold tracking-[0.06em] text-[#171717] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B09152]"
+          className="text-[15px] sm:text-base font-semibold tracking-tight text-[#1A1A1A] whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B08D4A]"
         >
-          ARJUN DEV.
+          {siteConfig.nome}
         </a>
 
-        {/* Zone 2: Navigation links */}
-        <nav aria-label="Primary navigation" className="hidden md:flex items-center gap-7">
-          {NAV_ITEMS.map((item) => {
+        <nav aria-label="Navegação principal" className="hidden lg:flex items-center gap-5 xl:gap-6">
+          {NAV_LINKS.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <a
@@ -40,18 +40,18 @@ export function Header({ activeSection, onNavigate }: HeaderProps): ReactElement
                 href={item.href}
                 onClick={(e) => {
                   e.preventDefault();
-                  handleLinkClick(item.href);
+                  handleNavClick(item.href);
                 }}
-                className={`relative py-1 text-[13px] tracking-[0.01em] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B09152] ${
+                className={`relative py-1 text-[13px] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B08D4A] ${
                   isActive
-                    ? 'text-[#171717] font-medium'
-                    : 'text-[#5E5A53] hover:text-[#171717]'
+                    ? 'text-[#1A1A1A] font-semibold'
+                    : 'text-[#6B6B6B] hover:text-[#1A1A1A] font-medium'
                 }`}
               >
                 {item.label}
                 <span
                   aria-hidden="true"
-                  className={`absolute left-0 right-0 -bottom-0.5 h-[1.5px] bg-[#171717] transition-opacity duration-150 ${
+                  className={`absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-[#B08D4A] transition-opacity duration-150 ${
                     isActive ? 'opacity-100' : 'opacity-0'
                   }`}
                 />
@@ -60,36 +60,33 @@ export function Header({ activeSection, onNavigate }: HeaderProps): ReactElement
           })}
         </nav>
 
-        {/* Zone 3: Primary CTA */}
         <div className="flex items-center gap-3 shrink-0">
-          <button
-            type="button"
-            onClick={() => {
-              setMobileMenuOpen(false);
-              onNavigate('#contact', true);
-            }}
-            className="hidden sm:inline-flex items-center justify-center px-5 py-2.5 text-[12px] font-medium text-[#FAF8F4] bg-[#B09152] hover:bg-[#9B7E43] rounded-[4px] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717]"
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 text-[13px] font-medium text-[#FAF8F3] bg-[#B08D4A] hover:bg-[#9A7A3E] rounded-lg shadow-xs transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]"
           >
-            Let’s Talk
-          </button>
+            <WhatsappIcon className="w-4 h-4 shrink-0" />
+            <span>Agendar pelo WhatsApp</span>
+          </a>
 
           <button
             type="button"
             onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-expanded={mobileMenuOpen}
-            aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="md:hidden inline-flex items-center justify-center w-10 h-10 text-[#171717] border border-[#DED8CC] rounded-[4px] hover:bg-[#ECE6DA] transition-colors cursor-pointer"
+            aria-label={mobileMenuOpen ? 'Fechar menu de navegação' : 'Abrir menu de navegação'}
+            className="lg:hidden inline-flex items-center justify-center w-10 h-10 text-[#1A1A1A] border border-[#E5DFD3] bg-[#FAF8F3] rounded-lg hover:bg-[#EDE6D8] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4A]"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile navigation drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-[#E5DFD3] bg-[#F5F1E9] px-6 py-4">
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-3">
-            {NAV_ITEMS.map((item) => {
+        <div className="lg:hidden border-t border-[#E5DFD3] bg-[#FAF8F3] px-5 py-4 shadow-sm">
+          <nav aria-label="Navegação mobile" className="flex flex-col">
+            {NAV_LINKS.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <a
@@ -97,26 +94,26 @@ export function Header({ activeSection, onNavigate }: HeaderProps): ReactElement
                   href={item.href}
                   onClick={(e) => {
                     e.preventDefault();
-                    handleLinkClick(item.href);
+                    handleNavClick(item.href);
                   }}
-                  className={`py-2 text-sm border-b border-[#EAE4D8] last:border-b-0 ${
-                    isActive ? 'text-[#171717] font-medium' : 'text-[#5E5A53]'
+                  className={`py-2.5 text-sm border-b border-[#E5DFD3]/70 last:border-b-0 ${
+                    isActive ? 'text-[#1A1A1A] font-semibold' : 'text-[#6B6B6B] font-medium'
                   }`}
                 >
                   {item.label}
                 </a>
               );
             })}
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                onNavigate('#contact', true);
-              }}
-              className="mt-2 w-full py-2.5 text-sm font-medium text-[#FAF8F4] bg-[#B09152] hover:bg-[#9B7E43] rounded-[4px] transition-colors cursor-pointer"
+            <a
+              href={whatsappUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setMobileMenuOpen(false)}
+              className="mt-3 inline-flex items-center justify-center gap-2 w-full py-3 text-sm font-medium text-[#FAF8F3] bg-[#B08D4A] hover:bg-[#9A7A3E] rounded-lg transition-colors"
             >
-              Let’s Talk
-            </button>
+              <WhatsappIcon className="w-4 h-4 shrink-0" />
+              <span>Agendar pelo WhatsApp</span>
+            </a>
           </nav>
         </div>
       )}

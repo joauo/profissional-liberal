@@ -1,45 +1,51 @@
 import type { ReactElement } from 'react';
-import { SERVICES } from '../data/portfolio';
-import { ServiceIcon } from './ServiceIcons';
+import { CalendarCheck, Compass, HeartHandshake, MessageSquareHeart } from 'lucide-react';
+import { siteConfig, type ServicoConfig } from '../siteConfig';
+import { Reveal } from './Reveal';
 
-interface ServicesSectionProps {
-  onSelectService: (serviceTitle: string) => void;
+function renderServiceIcon(id: ServicoConfig['id']): ReactElement {
+  const className = 'w-6 h-6 text-[#B08D4A] stroke-[1.7]';
+  switch (id) {
+    case 'escuta':
+      return <MessageSquareHeart className={className} aria-hidden="true" />;
+    case 'acolhimento':
+      return <HeartHandshake className={className} aria-hidden="true" />;
+    case 'orientacao':
+      return <Compass className={className} aria-hidden="true" />;
+    case 'acompanhamento':
+      return <CalendarCheck className={className} aria-hidden="true" />;
+  }
 }
 
-export function ServicesSection({ onSelectService }: ServicesSectionProps): ReactElement {
+export function ServicesSection(): ReactElement {
   return (
-    <section id="services" className="bg-[#121212] text-[#F3EFE7] py-20 lg:py-24">
-      <div className="max-w-[1160px] mx-auto px-6 lg:px-10">
-        <div className="text-center mb-12">
-          <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#C4AD79] mb-2.5">
-            WHAT I DO
+    <section id="servicos" className="bg-[#111111] text-[#FAF8F3] py-16 sm:py-20 lg:py-24">
+      <div className="max-w-[1180px] mx-auto px-5 sm:px-8">
+        <Reveal className="text-center max-w-[560px] mx-auto mb-12">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B08D4A] mb-3">
+            Áreas de atuação
           </p>
-          <h2 className="font-serif text-[32px] sm:text-[36px] font-medium text-[#F3EFE7] tracking-[-0.01em]">
-            Services I Offer
+          <h2 className="text-[28px] sm:text-[34px] font-semibold tracking-[-0.02em] text-[#FAF8F3]">
+            Como posso ajudar
           </h2>
-          <div className="w-8 h-[1px] bg-[#B39356] mx-auto mt-3.5" aria-hidden="true" />
-        </div>
+          <div className="w-10 h-[2px] bg-[#B08D4A] mx-auto mt-4 rounded-full" aria-hidden="true" />
+        </Reveal>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {SERVICES.map((service) => (
-            <button
-              key={service.id}
-              type="button"
-              onClick={() => onSelectService(service.title)}
-              className="group text-left bg-[#181818] border border-[#2C2A27] hover:border-[#B39356]/60 rounded-[4px] p-7 transition-colors duration-200 flex flex-col justify-between cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#C4AD79]"
-            >
-              <div>
-                <div className="mb-5">
-                  <ServiceIcon id={service.id} />
+          {siteConfig.servicos.map((servico, index) => (
+            <Reveal key={servico.id} delayMs={index * 60}>
+              <article className="h-full bg-[#1A1A1A] border border-[#2A2824] hover:border-[#B08D4A]/50 rounded-xl p-6 sm:p-7 transition-colors duration-200 flex flex-col">
+                <div className="w-11 h-11 rounded-lg bg-[#111111] border border-[#2E2A23] flex items-center justify-center mb-5 shrink-0">
+                  {renderServiceIcon(servico.id)}
                 </div>
-                <h3 className="font-serif text-[19px] font-medium text-[#F3EFE7] mb-3 group-hover:text-[#D4BC88] transition-colors">
-                  {service.title}
+                <h3 className="text-lg font-semibold tracking-[-0.01em] text-[#FAF8F3] mb-2.5">
+                  {servico.titulo}
                 </h3>
-                <p className="text-[13.5px] leading-[1.65] text-[#B5B0A6]">
-                  {service.description}
+                <p className="text-sm leading-[1.65] text-[#B8B2A6]">
+                  {servico.descricao}
                 </p>
-              </div>
-            </button>
+              </article>
+            </Reveal>
           ))}
         </div>
       </div>

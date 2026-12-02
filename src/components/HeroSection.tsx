@@ -1,134 +1,118 @@
-import { useState, type ReactElement } from 'react';
-import { Download, Github, Linkedin, Mail, Twitter } from 'lucide-react';
-import { ExperienceMedalIcon } from './ServiceIcons';
+import type { ReactElement } from 'react';
+import { ArrowDownRight, Award, ShieldCheck } from 'lucide-react';
+import { buildWhatsappUrl, getInitials, siteConfig } from '../siteConfig';
+import { Reveal } from './Reveal';
+import { WhatsappIcon } from './WhatsappIcon';
 
 interface HeroSectionProps {
-  onViewWork: () => void;
-  onContactClick: () => void;
+  onViewServices: () => void;
 }
 
-export function HeroSection({ onViewWork, onContactClick }: HeroSectionProps): ReactElement {
-  const [imgError, setImgError] = useState(false);
+function splitLastWord(text: string): { lead: string; last: string } {
+  const trimmed = text.trim();
+  const lastSpace = trimmed.lastIndexOf(' ');
+  if (lastSpace === -1) return { lead: '', last: trimmed };
+  return {
+    lead: trimmed.slice(0, lastSpace + 1),
+    last: trimmed.slice(lastSpace + 1),
+  };
+}
+
+export function HeroSection({ onViewServices }: HeroSectionProps): ReactElement {
+  const { lead, last } = splitLastWord(siteConfig.fraseDestaque);
+  const whatsappUrl = buildWhatsappUrl();
+  const initials = getInitials(siteConfig.nome);
 
   return (
-    <section id="home" className="bg-[#F5F1E9] overflow-hidden">
-      <div className="max-w-[1160px] mx-auto px-6 lg:px-10 pt-10 pb-0 lg:pt-14">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-6 items-stretch">
-          {/* Left column: Copy, CTAs, Socials */}
-          <div className="lg:col-span-6 flex flex-col justify-center pb-10 lg:pb-20">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#8B7036] mb-4">
-              SOFTWARE DEVELOPER
+    <section id="inicio" className="bg-[#F5F0E8] py-14 sm:py-16 lg:py-24 overflow-hidden">
+      <div className="max-w-[1180px] mx-auto px-5 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Coluna esquerda: Textos, botões e registro profissional */}
+          <Reveal className="lg:col-span-7">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B08D4A] mb-4">
+              {siteConfig.profissao}
             </p>
 
-            <h1 className="font-serif text-[42px] sm:text-[50px] lg:text-[56px] leading-[1.08] font-medium text-[#171717] tracking-[-0.015em] text-balance max-w-[500px]">
-              Crafting Digital Experiences That Make an{' '}
-              <span className="text-[#A88848]">Impact.</span>
+            <h1 className="text-[34px] sm:text-[44px] lg:text-[50px] font-bold leading-[1.12] tracking-[-0.025em] text-[#1A1A1A] text-balance max-w-[600px]">
+              {lead}
+              <span className="text-[#B08D4A]">{last}</span>
             </h1>
 
-            <p className="mt-5 text-[15px] leading-[1.65] text-[#5C5851] max-w-[430px]">
-              I build modern, scalable, and high-performance web applications that turn ideas into
-              real-world solutions.
+            <p className="mt-5 text-[15px] sm:text-base leading-[1.7] text-[#6B6B6B] max-w-[520px]">
+              {siteConfig.subtituloHero}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-6">
+            <div className="mt-8 flex flex-wrap items-center gap-4">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2.5 px-6 py-3.5 text-sm font-semibold text-[#FAF8F3] bg-[#B08D4A] hover:bg-[#9A7A3E] rounded-lg shadow-xs transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]"
+              >
+                <WhatsappIcon className="w-4 h-4 shrink-0" />
+                <span>Agendar pelo WhatsApp</span>
+              </a>
+
               <button
                 type="button"
-                onClick={onViewWork}
-                className="inline-flex items-center justify-center px-6 py-3 text-[13px] font-medium text-[#FAF8F4] bg-[#B09152] hover:bg-[#9B7E43] rounded-[4px] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717]"
+                onClick={onViewServices}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-medium text-[#1A1A1A] bg-[#FAF8F3] border border-[#E5DFD3] hover:border-[#B08D4A] rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4A]"
               >
-                View My Work
-              </button>
-
-              <a
-                href="/Arjun_Dev_CV.pdf"
-                download="Arjun_Dev_CV.pdf"
-                className="inline-flex items-center gap-2 py-2.5 text-[13px] font-medium text-[#171717] hover:text-[#8B7036] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B09152]"
-              >
-                <span>Download CV</span>
-                <Download className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
-              </a>
-            </div>
-
-            <div className="mt-10 flex items-center gap-5 text-[#2C2A27]">
-              <a
-                href="https://github.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Arjun Dev on GitHub"
-                className="p-1.5 -ml-1.5 hover:text-[#B09152] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B09152]"
-              >
-                <Github className="w-[18px] h-[18px] stroke-[1.75]" aria-hidden="true" />
-              </a>
-              <a
-                href="https://linkedin.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Arjun Dev on LinkedIn"
-                className="p-1.5 hover:text-[#B09152] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B09152]"
-              >
-                <Linkedin className="w-[18px] h-[18px] stroke-[1.75]" aria-hidden="true" />
-              </a>
-              <a
-                href="https://x.com"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Arjun Dev on Twitter"
-                className="p-1.5 hover:text-[#B09152] transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B09152]"
-              >
-                <Twitter className="w-[18px] h-[18px] stroke-[1.75]" aria-hidden="true" />
-              </a>
-              <button
-                type="button"
-                onClick={onContactClick}
-                aria-label="Contact Arjun Dev by email"
-                className="p-1.5 hover:text-[#B09152] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B09152]"
-              >
-                <Mail className="w-[18px] h-[18px] stroke-[1.75]" aria-hidden="true" />
+                <span>Ver serviços</span>
+                <ArrowDownRight className="w-4 h-4 text-[#B08D4A]" aria-hidden="true" />
               </button>
             </div>
-          </div>
 
-          {/* Right column: Portrait & Experience Badge */}
-          <div className="lg:col-span-6 relative flex items-end justify-center lg:justify-end min-h-[340px] sm:min-h-[420px] lg:min-h-[480px]">
-            <div className="relative w-full max-w-[540px] h-full flex items-end justify-end">
-              {!imgError ? (
-                <div className="relative w-full h-full flex items-end justify-end">
+            <div className="mt-6 flex items-center gap-2 text-xs text-[#6B6B6B]">
+              <ShieldCheck className="w-4 h-4 text-[#B08D4A] shrink-0" aria-hidden="true" />
+              <span>Registro profissional: {siteConfig.registro}</span>
+            </div>
+          </Reveal>
+
+          {/* Coluna direita: Foto ou moldura elegante com iniciais + selo flutuante */}
+          <Reveal delayMs={100} className="lg:col-span-5 flex justify-center lg:justify-end">
+            <div className="relative w-full max-w-[400px]">
+              <div className="aspect-[4/5] w-full rounded-xl bg-[#FAF8F3] border border-[#E5DFD3] shadow-[0_14px_38px_rgba(26,26,26,0.06)] overflow-hidden flex items-center justify-center">
+                {siteConfig.fotoUrl ? (
                   <img
-                    src="/assets/extracted/hero-portrait.png"
-                    alt="Portrait of Arjun Dev wearing a black tailored suit and glasses"
-                    referrerPolicy="no-referrer"
-                    onError={() => setImgError(true)}
-                    className="w-full max-h-[480px] object-cover object-top select-none"
+                    src={siteConfig.fotoUrl}
+                    alt={`Foto profissional de ${siteConfig.nome}`}
+                    className="w-full h-full object-cover object-top"
                   />
-                  {/* Soft left-edge blend into warm ivory canvas */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-y-0 left-0 w-16 sm:w-24 bg-gradient-to-r from-[#F5F1E9] to-transparent"
-                  />
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute inset-x-0 top-0 h-10 bg-gradient-to-b from-[#F5F1E9] to-transparent"
-                  />
-                </div>
-              ) : (
-                <div className="w-full h-[400px] bg-[#EBE5D9] border border-[#DDD5C5] rounded-[4px] flex flex-col items-center justify-center p-8 text-center">
-                  <p className="font-serif text-2xl text-[#171717]">Arjun Dev</p>
-                  <p className="text-sm text-[#5C5851] mt-1">Full-Stack Software Developer</p>
-                </div>
-              )}
+                ) : (
+                  <div className="w-full h-full p-6 flex flex-col items-center justify-center text-center bg-gradient-to-b from-[#FAF8F3] to-[#EFE8DA]">
+                    <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-xl bg-[#111111] border border-[#B08D4A]/40 flex items-center justify-center shadow-sm">
+                      <span className="text-3xl sm:text-4xl font-semibold tracking-tight text-[#B08D4A]">
+                        {initials}
+                      </span>
+                    </div>
+                    <p className="mt-6 text-base font-semibold tracking-tight text-[#1A1A1A]">
+                      {siteConfig.nome}
+                    </p>
+                    <p className="mt-1 text-xs font-medium uppercase tracking-[0.16em] text-[#6B6B6B]">
+                      {siteConfig.profissao}
+                    </p>
+                    <p className="mt-4 text-[11.5px] text-[#6B6B6B] max-w-[230px]">
+                      Espaço reservado para foto profissional (edite fotoUrl em siteConfig)
+                    </p>
+                  </div>
+                )}
+              </div>
 
-              {/* Floating Experience Badge */}
-              <div className="absolute left-3 sm:left-0 lg:-left-12 bottom-6 sm:bottom-10 bg-[#FAF8F4]/95 backdrop-blur-xs border border-[#E5DFD3] rounded-[4px] px-4 py-3 flex items-center gap-3 shadow-[0_8px_24px_rgba(23,23,23,0.06)]">
-                <ExperienceMedalIcon />
+              {/* Selo flutuante de experiência */}
+              <div className="absolute -bottom-4 left-4 sm:-left-5 bg-[#FAF8F3] border border-[#E5DFD3] rounded-xl px-4 py-3 shadow-[0_10px_28px_rgba(26,26,26,0.08)] flex items-center gap-3">
+                <div className="w-9 h-9 rounded-lg bg-[#F5F0E8] border border-[#E5DFD3] flex items-center justify-center shrink-0">
+                  <Award className="w-4 h-4 text-[#B08D4A]" aria-hidden="true" />
+                </div>
                 <div className="leading-tight">
-                  <p className="text-[13px] font-semibold text-[#171717] tabular-nums">
-                    5+ Years
+                  <p className="text-sm font-semibold text-[#1A1A1A] tabular-nums">
+                    {siteConfig.anosExperiencia} anos
                   </p>
-                  <p className="text-[12px] text-[#5C5851]">Experience</p>
+                  <p className="text-xs text-[#6B6B6B]">de experiência</p>
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

@@ -1,201 +1,246 @@
-import { useEffect, useState, type FormEvent, type ReactElement, type RefObject } from 'react';
-import { CheckCircle2, AlertCircle, Mail, MapPin, Phone, Send } from 'lucide-react';
+import { useState, type FormEvent, type ReactElement } from 'react';
+import { Clock, Instagram, Mail, MapPin, Send } from 'lucide-react';
+import { buildWhatsappUrl, siteConfig } from '../siteConfig';
+import { Reveal } from './Reveal';
+import { WhatsappIcon } from './WhatsappIcon';
 
-interface ContactSectionProps {
-  nameInputRef: RefObject<HTMLInputElement | null>;
-  prefilledSubject: string;
-  onClearPrefill: () => void;
-}
+export function ContactSection(): ReactElement {
+  const [nome, setNome] = useState('');
+  const [telefone, setTelefone] = useState('');
+  const [mensagem, setMensagem] = useState('');
+  const [erro, setErro] = useState('');
+  const [urlGerada, setUrlGerada] = useState('');
 
-export function ContactSection({
-  nameInputRef,
-  prefilledSubject,
-  onClearPrefill,
-}: ContactSectionProps): ReactElement {
-  const [name, setName] = useState('');
-  const [email, setEmail] = useState('');
-  const [message, setMessage] = useState('');
-  const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
-  const [feedback, setFeedback] = useState('');
+  const directWhatsappUrl = buildWhatsappUrl();
 
-  useEffect(() => {
-    if (prefilledSubject) {
-      setMessage((prev) =>
-        prev.trim().length > 0 ? prev : `Hi Arjun, I’d like to discuss ${prefilledSubject}.`
-      );
-      onClearPrefill();
-    }
-  }, [prefilledSubject, onClearPrefill]);
-
-  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setStatus('submitting');
-    setFeedback('');
+    setErro('');
 
-    try {
-      const response = await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ name, email, message }),
-      });
+    const nomeLimpo = nome.trim();
+    const telefoneLimpo = telefone.trim();
+    const mensagemLimpa = mensagem.trim();
 
-      const data = (await response.json()) as { ok?: boolean; error?: string; message?: string };
-
-      if (!response.ok || !data.ok) {
-        setStatus('error');
-        setFeedback(data.error ?? 'Could not send message. Please check your details.');
-        return;
-      }
-
-      setStatus('success');
-      setFeedback(
-        data.message ?? 'Thank you! Your message has been sent and Arjun will reply soon.'
-      );
-      setName('');
-      setEmail('');
-      setMessage('');
-    } catch {
-      setStatus('error');
-      setFeedback('Network error while sending your message. Please try again.');
+    if (nomeLimpo.length < 2) {
+      setErro('Por favor, informe seu nome.');
+      return;
     }
+
+    if (telefoneLimpo.length < 8) {
+      setErro('Por favor, informe um telefone ou WhatsApp para retorno.');
+      return;
+    }
+
+    if (mensagemLimpa.length < 5) {
+      setErro('Escreva uma breve mensagem sobre o que você precisa.');
+      return;
+    }
+
+    const textoCompleto = [
+      `Olá! Meu nome é ${nomeLimpo}.`,
+      `Telefone para contato: ${telefoneLimpo}`,
+      `Mensagem: ${mensagemLimpa}`,
+    ].join('\n');
+
+    const waLink = buildWhatsappUrl(textoCompleto);
+    setUrlGerada(waLink);
+
+    const anchor = document.createElement('a');
+    anchor.href = waLink;
+    anchor.target = '_blank';
+    anchor.rel = 'noopener noreferrer';
+    document.body.appendChild(anchor);
+    anchor.click();
+    document.body.removeChild(anchor);
   };
 
   return (
-    <section id="contact" className="bg-[#F5F1E9] py-20 lg:py-24">
-      <div className="max-w-[1160px] mx-auto px-6 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-start">
-          {/* Column 1: Heading & Copy */}
-          <div className="lg:col-span-4">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#8B7036] mb-3">
-              GET IN TOUCH
-            </p>
-            <h2 className="font-serif text-[32px] sm:text-[36px] leading-[1.16] font-medium text-[#171717] text-balance">
-              Let’s Build Something Amazing Together
-            </h2>
-            <p className="mt-4 text-[14px] leading-[1.65] text-[#5C5851] max-w-[340px]">
-              Have a project in mind or want to work together? I’d love to hear from you.
-            </p>
-          </div>
+    <section id="contato" className="bg-[#F5F0E8] py-16 sm:py-20 lg:py-24">
+      <div className="max-w-[1180px] mx-auto px-5 sm:px-8">
+        <Reveal className="text-center max-w-[580px] mx-auto mb-12">
+          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B08D4A] mb-3">
+            Atendimento
+          </p>
+          <h2 className="text-[28px] sm:text-[34px] font-semibold tracking-[-0.02em] text-[#1A1A1A]">
+            Localização e contato
+          </h2>
+          <div className="w-10 h-[2px] bg-[#B08D4A] mx-auto mt-4 rounded-full" aria-hidden="true" />
+        </Reveal>
 
-          {/* Column 2: Contact Form */}
-          <div className="lg:col-span-4">
-            <form onSubmit={handleSubmit} noValidate className="space-y-3">
-              <div>
-                <label htmlFor="contact-name" className="sr-only">
-                  Your Name
-                </label>
-                <input
-                  ref={nameInputRef}
-                  id="contact-name"
-                  name="name"
-                  type="text"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="Your Name"
-                  className="w-full px-4 py-3 text-[13.5px] bg-[#FAF8F4] text-[#171717] placeholder:text-[#827D74] border border-[#E0D9CC] focus:border-[#B09152] focus:outline-none rounded-[3px] transition-colors"
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          {/* Coluna esquerda: Mapa + endereço e horário */}
+          <Reveal className="lg:col-span-6 space-y-5">
+            <div className="bg-[#FAF8F3] border border-[#E5DFD3] rounded-xl overflow-hidden shadow-[0_4px_18px_rgba(26,26,26,0.04)]">
+              <div className="aspect-[16/10] w-full bg-[#EAE3D5]">
+                <iframe
+                  title={`Mapa de localização de ${siteConfig.nome}`}
+                  src={siteConfig.mapaEmbedUrl}
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  className="w-full h-full border-0"
+                  allowFullScreen
                 />
               </div>
 
-              <div>
-                <label htmlFor="contact-email" className="sr-only">
-                  Your Email
-                </label>
-                <input
-                  id="contact-email"
-                  name="email"
-                  type="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Your Email"
-                  className="w-full px-4 py-3 text-[13.5px] bg-[#FAF8F4] text-[#171717] placeholder:text-[#827D74] border border-[#E0D9CC] focus:border-[#B09152] focus:outline-none rounded-[3px] transition-colors"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="contact-message" className="sr-only">
-                  Your Message
-                </label>
-                <textarea
-                  id="contact-message"
-                  name="message"
-                  required
-                  rows={4}
-                  value={message}
-                  onChange={(e) => setMessage(e.target.value)}
-                  placeholder="Your Message"
-                  className="w-full px-4 py-3 text-[13.5px] bg-[#FAF8F4] text-[#171717] placeholder:text-[#827D74] border border-[#E0D9CC] focus:border-[#B09152] focus:outline-none rounded-[3px] transition-colors resize-y min-h-[108px]"
-                />
-              </div>
-
-              {status === 'success' && (
-                <div
-                  role="status"
-                  className="flex items-start gap-2.5 p-3 text-[12.5px] text-[#264E36] bg-[#E8F2EC] border border-[#BDD7C6] rounded-[3px]"
-                >
-                  <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>{feedback}</span>
+              <div className="p-6 space-y-4">
+                <div className="flex items-start gap-3.5">
+                  <MapPin className="w-5 h-5 text-[#B08D4A] shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#6B6B6B]">
+                      Endereço do consultório
+                    </p>
+                    <p className="mt-1 text-sm font-medium text-[#1A1A1A] leading-relaxed">
+                      {siteConfig.endereco}
+                    </p>
+                  </div>
                 </div>
-              )}
 
-              {status === 'error' && (
-                <div
-                  role="alert"
-                  className="flex items-start gap-2.5 p-3 text-[12.5px] text-[#7D2828] bg-[#F8EAE9] border border-[#E4BFBC] rounded-[3px]"
-                >
-                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" aria-hidden="true" />
-                  <span>{feedback}</span>
+                <div className="flex items-start gap-3.5 pt-4 border-t border-[#E5DFD3]">
+                  <Clock className="w-5 h-5 text-[#B08D4A] shrink-0 mt-0.5" aria-hidden="true" />
+                  <div>
+                    <p className="text-xs font-semibold uppercase tracking-[0.12em] text-[#6B6B6B]">
+                      Horário de atendimento
+                    </p>
+                    <p className="mt-1 text-sm font-medium text-[#1A1A1A]">
+                      {siteConfig.horario}
+                    </p>
+                  </div>
                 </div>
-              )}
+              </div>
+            </div>
+          </Reveal>
 
-              <button
-                type="submit"
-                disabled={status === 'submitting'}
-                className="w-full inline-flex items-center justify-center gap-2 px-6 py-3 text-[13px] font-medium text-[#FAF8F4] bg-[#B09152] hover:bg-[#9B7E43] disabled:opacity-70 rounded-[3px] transition-colors duration-150 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#171717]"
+          {/* Coluna direita: Card de contato + Formulário direto para WhatsApp */}
+          <Reveal delayMs={80} className="lg:col-span-6">
+            <div className="bg-[#FAF8F3] border border-[#E5DFD3] rounded-xl p-6 sm:p-8 shadow-[0_4px_18px_rgba(26,26,26,0.04)]">
+              <a
+                href={directWhatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full inline-flex items-center justify-center gap-2.5 px-6 py-4 text-sm sm:text-[15px] font-semibold text-[#FAF8F3] bg-[#B08D4A] hover:bg-[#9A7A3E] rounded-lg shadow-xs transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]"
               >
-                <span>{status === 'submitting' ? 'Sending...' : 'Send Message'}</span>
-                <Send className="w-3.5 h-3.5" aria-hidden="true" />
-              </button>
-            </form>
-          </div>
+                <WhatsappIcon className="w-5 h-5 shrink-0" />
+                <span>Chamar no WhatsApp</span>
+              </a>
 
-          {/* Column 3: Contact Info Box */}
-          <div className="lg:col-span-4 bg-[#FAF8F4] border border-[#E5DFD3] rounded-[4px] p-7 space-y-6">
-            <div className="flex items-start gap-3.5">
-              <Mail className="w-[18px] h-[18px] text-[#B09152] stroke-[1.6] mt-0.5 shrink-0" aria-hidden="true" />
-              <div>
-                <p className="text-[11.5px] font-medium text-[#7A756C] mb-1">Email</p>
+              <div className="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3 pb-6 border-b border-[#E5DFD3]">
                 <a
-                  href="mailto:hello@arjundev.com"
-                  className="text-[14px] font-medium text-[#171717] hover:text-[#8B7036] transition-colors"
+                  href={siteConfig.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-3 p-3 rounded-lg bg-[#F5F0E8] border border-[#E5DFD3] hover:border-[#B08D4A] transition-colors"
                 >
-                  hello@arjundev.com
+                  <Instagram className="w-4 h-4 text-[#B08D4A] shrink-0" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-medium text-[#6B6B6B]">Instagram</p>
+                    <p className="text-xs font-semibold text-[#1A1A1A] truncate">
+                      {siteConfig.instagram}
+                    </p>
+                  </div>
+                </a>
+
+                <a
+                  href={`mailto:${siteConfig.email}`}
+                  className="flex items-center gap-3 p-3 rounded-lg bg-[#F5F0E8] border border-[#E5DFD3] hover:border-[#B08D4A] transition-colors"
+                >
+                  <Mail className="w-4 h-4 text-[#B08D4A] shrink-0" aria-hidden="true" />
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-medium text-[#6B6B6B]">E-mail</p>
+                    <p className="text-xs font-semibold text-[#1A1A1A] truncate">
+                      {siteConfig.email}
+                    </p>
+                  </div>
                 </a>
               </div>
-            </div>
 
-            <div className="flex items-start gap-3.5">
-              <Phone className="w-[18px] h-[18px] text-[#B09152] stroke-[1.6] mt-0.5 shrink-0" aria-hidden="true" />
-              <div>
-                <p className="text-[11.5px] font-medium text-[#7A756C] mb-1">Phone</p>
-                <a
-                  href="tel:+919876543210"
-                  className="text-[14px] font-medium text-[#171717] hover:text-[#8B7036] transition-colors tabular-nums"
-                >
-                  +91 98765 43210
-                </a>
+              <div className="mt-6">
+                <h3 className="text-base font-semibold text-[#1A1A1A]">
+                  Prefere enviar uma mensagem rápida?
+                </h3>
+                <p className="text-xs text-[#6B6B6B] mt-1">
+                  Preencha os dados abaixo para abrir o WhatsApp com sua mensagem pronta.
+                </p>
+
+                <form onSubmit={handleSubmit} noValidate className="mt-4 space-y-3.5">
+                  <div>
+                    <label htmlFor="contato-nome" className="block text-xs font-medium text-[#1A1A1A] mb-1">
+                      Seu nome
+                    </label>
+                    <input
+                      id="contato-nome"
+                      type="text"
+                      required
+                      value={nome}
+                      onChange={(e) => setNome(e.target.value)}
+                      placeholder="Ex.: Ana Paula"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#F5F0E8] text-[#1A1A1A] placeholder:text-[#8A857C] border border-[#E5DFD3] focus:border-[#B08D4A] focus:outline-none rounded-lg transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="contato-telefone" className="block text-xs font-medium text-[#1A1A1A] mb-1">
+                      Seu telefone / WhatsApp
+                    </label>
+                    <input
+                      id="contato-telefone"
+                      type="tel"
+                      required
+                      value={telefone}
+                      onChange={(e) => setTelefone(e.target.value)}
+                      placeholder="(91) 90000-0000"
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#F5F0E8] text-[#1A1A1A] placeholder:text-[#8A857C] border border-[#E5DFD3] focus:border-[#B08D4A] focus:outline-none rounded-lg transition-colors"
+                    />
+                  </div>
+
+                  <div>
+                    <label htmlFor="contato-mensagem" className="block text-xs font-medium text-[#1A1A1A] mb-1">
+                      Sua mensagem
+                    </label>
+                    <textarea
+                      id="contato-mensagem"
+                      rows={3}
+                      required
+                      value={mensagem}
+                      onChange={(e) => setMensagem(e.target.value)}
+                      placeholder="Conte brevemente como posso ajudar ou o melhor período para você."
+                      className="w-full px-3.5 py-2.5 text-sm bg-[#F5F0E8] text-[#1A1A1A] placeholder:text-[#8A857C] border border-[#E5DFD3] focus:border-[#B08D4A] focus:outline-none rounded-lg transition-colors resize-y"
+                    />
+                  </div>
+
+                  {erro && (
+                    <p role="alert" className="text-xs font-medium text-[#8E2B2B]">
+                      {erro}
+                    </p>
+                  )}
+
+                  {urlGerada && (
+                    <div
+                      role="status"
+                      className="p-3 bg-[#EFE8DA] border border-[#D8CBB2] rounded-lg text-xs text-[#1A1A1A] flex flex-wrap items-center justify-between gap-2"
+                    >
+                      <span>Mensagem preparada para o WhatsApp.</span>
+                      <a
+                        href={urlGerada}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="font-semibold text-[#9A7A3E] underline underline-offset-2"
+                      >
+                        Abrir conversa agora
+                      </a>
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-sm font-semibold text-[#1A1A1A] bg-[#F5F0E8] border border-[#D5CBB8] hover:border-[#B08D4A] hover:bg-[#EDE6D8] rounded-lg transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4A]"
+                  >
+                    <span>Enviar pelo WhatsApp</span>
+                    <Send className="w-4 h-4 text-[#B08D4A]" aria-hidden="true" />
+                  </button>
+                </form>
               </div>
             </div>
-
-            <div className="flex items-start gap-3.5">
-              <MapPin className="w-[18px] h-[18px] text-[#B09152] stroke-[1.6] mt-0.5 shrink-0" aria-hidden="true" />
-              <div>
-                <p className="text-[11.5px] font-medium text-[#7A756C] mb-1">Location</p>
-                <p className="text-[14px] font-medium text-[#171717]">Bangalore, India</p>
-              </div>
-            </div>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

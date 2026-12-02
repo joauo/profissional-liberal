@@ -1,29 +1,44 @@
-import { useCallback, useEffect, useRef, useState, type ReactElement } from 'react';
+import { useCallback, useEffect, useState, type ReactElement } from 'react';
 import { AboutSection } from './components/AboutSection';
 import { ContactSection } from './components/ContactSection';
+import { FaqSection } from './components/FaqSection';
+import { FloatingWhatsApp } from './components/FloatingWhatsApp';
 import { Footer } from './components/Footer';
 import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
-import { AboutModal, ProjectModal } from './components/Modals';
-import { ProjectsSection } from './components/ProjectsSection';
+import { HowItWorksSection } from './components/HowItWorksSection';
 import { ServicesSection } from './components/ServicesSection';
-import { TechStackSection } from './components/TechStackSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
-import { NAV_ITEMS, type ProjectItem } from './data/portfolio';
+import { NAV_LINKS, siteConfig } from './siteConfig';
 
 export default function App(): ReactElement {
-  const [activeSection, setActiveSection] = useState<string>('home');
-  const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
-  const [aboutModalOpen, setAboutModalOpen] = useState(false);
-  const [prefilledSubject, setPrefilledSubject] = useState('');
-  const contactNameRef = useRef<HTMLInputElement | null>(null);
+  const [activeSection, setActiveSection] = useState<string>('inicio');
 
   useEffect(() => {
-    const sectionIds = NAV_ITEMS.map((item) => item.id);
+    const pageTitle = `${siteConfig.nome} | ${siteConfig.profissao} em ${siteConfig.localizacaoResumo}`;
+    document.title = pageTitle;
+
+    const descriptionText = `${siteConfig.subtituloHero} Atendimento com ${siteConfig.nome} (${siteConfig.registro}) em ${siteConfig.localizacaoResumo}.`;
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute('content', descriptionText);
+    }
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) {
+      ogTitle.setAttribute('content', pageTitle);
+    }
+    const ogDesc = document.querySelector('meta[property="og:description"]');
+    if (ogDesc) {
+      ogDesc.setAttribute('content', descriptionText);
+    }
+  }, []);
+
+  useEffect(() => {
+    const sectionIds = NAV_LINKS.map((item) => item.id);
 
     const handleScroll = () => {
       const scrollY = window.scrollY + 140;
-      let current = 'home';
+      let current: string = 'inicio';
 
       for (const id of sectionIds) {
         const el = document.getElementById(id);
@@ -33,7 +48,7 @@ export default function App(): ReactElement {
       }
 
       if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40) {
-        current = 'contact';
+        current = 'contato';
       }
 
       setActiveSection(current);
@@ -44,79 +59,30 @@ export default function App(): ReactElement {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  const scrollToSection = useCallback((href: string, focusContact = false) => {
+  const scrollToSection = useCallback((href: string) => {
     const targetId = href.replace('#', '');
     const el = document.getElementById(targetId);
     if (el) {
       el.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    if (focusContact) {
-      window.setTimeout(() => {
-        contactNameRef.current?.focus({ preventScroll: true });
-      }, 350);
-    }
-  }, []);
-
-  const handleSelectService = useCallback(
-    (serviceTitle: string) => {
-      setPrefilledSubject(serviceTitle);
-      scrollToSection('#contact', true);
-    },
-    [scrollToSection]
-  );
-
-  const handleDiscussProject = useCallback(
-    (topic: string) => {
-      setPrefilledSubject(topic);
-      scrollToSection('#contact', true);
-    },
-    [scrollToSection]
-  );
-
-  const clearPrefill = useCallback(() => {
-    setPrefilledSubject('');
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F1E9] text-[#171717]">
+    <div className="min-h-screen flex flex-col bg-[#F5F0E8] text-[#1A1A1A]">
       <Header activeSection={activeSection} onNavigate={scrollToSection} />
 
       <main className="flex-1">
-        <HeroSection
-          onViewWork={() => scrollToSection('#projects')}
-          onContactClick={() => scrollToSection('#contact', true)}
-        />
-
-        <AboutSection onOpenAboutModal={() => setAboutModalOpen(true)} />
-
-        <ServicesSection onSelectService={handleSelectService} />
-
-        <TechStackSection />
-
-        <ProjectsSection onSelectProject={setSelectedProject} />
-
+        <HeroSection onViewServices={() => scrollToSection('#servicos')} />
+        <AboutSection />
+        <ServicesSection />
+        <HowItWorksSection />
         <TestimonialsSection />
-
-        <ContactSection
-          nameInputRef={contactNameRef}
-          prefilledSubject={prefilledSubject}
-          onClearPrefill={clearPrefill}
-        />
+        <FaqSection />
+        <ContactSection />
       </main>
 
-      <Footer onNavigate={(href) => scrollToSection(href)} />
-
-      <ProjectModal
-        project={selectedProject}
-        onClose={() => setSelectedProject(null)}
-        onDiscussProject={handleDiscussProject}
-      />
-
-      <AboutModal
-        open={aboutModalOpen}
-        onClose={() => setAboutModalOpen(false)}
-        onContactClick={() => scrollToSection('#contact', true)}
-      />
+      <Footer onNavigate={scrollToSection} />
+      <FloatingWhatsApp />
     </div>
   );
 }

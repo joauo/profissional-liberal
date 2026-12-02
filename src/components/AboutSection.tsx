@@ -1,80 +1,71 @@
 import type { ReactElement } from 'react';
-import { Award, Mail, MapPin, User } from 'lucide-react';
+import { Award, MapPin, ShieldCheck, User } from 'lucide-react';
+import { siteConfig } from '../siteConfig';
+import { Reveal } from './Reveal';
 
-interface AboutSectionProps {
-  onOpenAboutModal: () => void;
-}
+export function AboutSection(): ReactElement {
+  const infoCards = [
+    {
+      label: 'Nome',
+      value: siteConfig.nome,
+      icon: User,
+    },
+    {
+      label: 'Localização',
+      value: siteConfig.localizacaoResumo,
+      icon: MapPin,
+    },
+    {
+      label: 'Experiência',
+      value: `${siteConfig.anosExperiencia} anos`,
+      icon: Award,
+    },
+    {
+      label: 'Registro profissional',
+      value: siteConfig.registro,
+      icon: ShieldCheck,
+    },
+  ];
 
-export function AboutSection({ onOpenAboutModal }: AboutSectionProps): ReactElement {
   return (
-    <section
-      id="about"
-      className="bg-[#FAF8F4] border-y border-[#E6E0D5] py-20 lg:py-24"
-    >
-      <div className="max-w-[1160px] mx-auto px-6 lg:px-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-          {/* Left column: About copy */}
-          <div className="lg:col-span-6">
-            <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-[#8B7036] mb-3">
-              ABOUT ME
+    <section id="sobre" className="bg-[#FAF8F3] border-y border-[#E5DFD3] py-16 sm:py-20 lg:py-24">
+      <div className="max-w-[1180px] mx-auto px-5 sm:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+          <Reveal className="lg:col-span-6">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B08D4A] mb-3">
+              Apresentação
             </p>
-            <h2 className="font-serif text-[32px] sm:text-[36px] leading-[1.18] font-medium text-[#171717] text-balance max-w-[440px]">
-              Passionate about code. Committed to results.
+            <h2 className="text-[28px] sm:text-[34px] font-semibold leading-[1.2] tracking-[-0.02em] text-[#1A1A1A]">
+              Sobre mim
             </h2>
-            <p className="mt-5 text-[14.5px] leading-[1.7] text-[#5C5851] max-w-[480px]">
-              I’m a full-stack developer with 5+ years of experience building web applications that
-              are fast, scalable, and beautiful. I love clean code, thoughtful design, and solving
-              complex problems.
+            <p className="mt-4 text-[15px] leading-[1.75] text-[#6B6B6B] max-w-[540px]">
+              {siteConfig.sobre}
             </p>
+          </Reveal>
 
-            <button
-              type="button"
-              onClick={onOpenAboutModal}
-              className="mt-7 inline-flex items-center justify-center px-6 py-2.5 text-[12.5px] font-medium text-[#7D6432] bg-transparent border border-[#D7CEBC] hover:bg-[#F2ECE0] hover:border-[#B09152] rounded-[4px] transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B09152]"
-            >
-              More About Me
-            </button>
-          </div>
-
-          {/* Right column: 2x2 Info Grid */}
-          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-8">
-            <div className="flex items-start gap-3.5">
-              <User className="w-[18px] h-[18px] text-[#B09152] stroke-[1.6] mt-0.5 shrink-0" aria-hidden="true" />
-              <div>
-                <p className="text-[11.5px] font-medium text-[#8B7036] mb-1">Name</p>
-                <p className="text-[14.5px] font-medium text-[#171717]">Arjun Dev</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3.5">
-              <MapPin className="w-[18px] h-[18px] text-[#B09152] stroke-[1.6] mt-0.5 shrink-0" aria-hidden="true" />
-              <div>
-                <p className="text-[11.5px] font-medium text-[#8B7036] mb-1">Location</p>
-                <p className="text-[14.5px] font-medium text-[#171717]">Bangalore, India</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3.5">
-              <Award className="w-[18px] h-[18px] text-[#B09152] stroke-[1.6] mt-0.5 shrink-0" aria-hidden="true" />
-              <div>
-                <p className="text-[11.5px] font-medium text-[#8B7036] mb-1">Experience</p>
-                <p className="text-[14.5px] font-medium text-[#171717] tabular-nums">5+ Years</p>
-              </div>
-            </div>
-
-            <div className="flex items-start gap-3.5">
-              <Mail className="w-[18px] h-[18px] text-[#B09152] stroke-[1.6] mt-0.5 shrink-0" aria-hidden="true" />
-              <div>
-                <p className="text-[11.5px] font-medium text-[#8B7036] mb-1">Email</p>
-                <a
-                  href="mailto:hello@arjundev.com"
-                  className="text-[14.5px] font-medium text-[#171717] hover:text-[#8B7036] transition-colors"
+          <Reveal delayMs={80} className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {infoCards.map((card) => {
+              const Icon = card.icon;
+              return (
+                <div
+                  key={card.label}
+                  className="bg-[#F5F0E8] border border-[#E5DFD3] rounded-xl p-5 flex items-start gap-3.5 shadow-[0_2px_10px_rgba(26,26,26,0.03)]"
                 >
-                  hello@arjundev.com
-                </a>
-              </div>
-            </div>
-          </div>
+                  <div className="w-9 h-9 rounded-lg bg-[#FAF8F3] border border-[#E5DFD3] flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4 text-[#B08D4A]" aria-hidden="true" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#6B6B6B]">
+                      {card.label}
+                    </p>
+                    <p className="mt-1 text-sm font-semibold text-[#1A1A1A] break-words">
+                      {card.value}
+                    </p>
+                  </div>
+                </div>
+              );
+            })}
+          </Reveal>
         </div>
       </div>
     </section>
