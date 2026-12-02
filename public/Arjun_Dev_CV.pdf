@@ -1,0 +1,56 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 1626 >>
+stream
+BT /F1 20 Tf 50 750 Td (ARJUN DEV.) Tj ET
+BT /F2 11 Tf 50 730 Td (Full-Stack Software Developer  |  Bangalore, India) Tj ET
+BT /F2 10 Tf 50 714 Td (Email: hello@arjundev.com  |  Phone: +91 98765 43210) Tj ET
+0.70 0.58 0.35 RG 50 702 m 560 702 l S
+BT /F1 13 Tf 50 678 Td (SUMMARY) Tj ET
+BT /F2 10 Tf 50 660 Td (Full-stack software developer with 5+ years of experience crafting modern,) Tj ET
+BT /F2 10 Tf 50 646 Td (scalable, and high-performance web applications with clean architecture and design.) Tj ET
+BT /F1 13 Tf 50 616 Td (CORE SKILLS) Tj ET
+BT /F2 10 Tf 50 598 Td (Languages: JavaScript, TypeScript, SQL) Tj ET
+BT /F2 10 Tf 50 584 Td (Frontend: React, Next.js, Tailwind CSS, HTML5, Responsive UI/UX) Tj ET
+BT /F2 10 Tf 50 570 Td (Backend & Data: Node.js, Express.js, MongoDB, PostgreSQL, REST APIs) Tj ET
+BT /F2 10 Tf 50 556 Td (Tooling: Git & GitHub, CI/CD, Performance Optimization) Tj ET
+BT /F1 13 Tf 50 526 Td (SELECTED WORK) Tj ET
+BT /F1 11 Tf 50 508 Td (Analytics Dashboard \(Next.js\)) Tj ET
+BT /F2 10 Tf 50 494 Td (Real-time analytics dashboard with interactive charts and advanced data visualization.) Tj ET
+BT /F1 11 Tf 50 472 Td (E-Commerce Platform \(MERN Stack\)) Tj ET
+BT /F2 10 Tf 50 458 Td (Full-stack e-commerce platform with secure payments and order management.) Tj ET
+BT /F1 11 Tf 50 436 Td (Fintech Landing Page \(Tailwind CSS\)) Tj ET
+BT /F2 10 Tf 50 422 Td (Modern landing page for a fintech startup focused on digital payments.) Tj ET
+BT /F1 13 Tf 50 392 Td (SERVICES) Tj ET
+BT /F2 10 Tf 50 374 Td (- Web Development   - Backend Development   - UI/UX Design   - Performance Optimization) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Times-Bold >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000001929 00000 n 
+0000002000 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+2070
+%%EOF
