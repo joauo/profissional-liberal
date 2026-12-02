@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react';
 import { Globe, MapPin } from 'lucide-react';
-import { siteConfig } from '../siteConfig';
+import { activePreset } from '../siteConfig';
 import { Reveal } from './Reveal';
 
 export function HowItWorksSection(): ReactElement {
@@ -18,14 +18,14 @@ export function HowItWorksSection(): ReactElement {
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {siteConfig.passosAtendimento.map((passo, index) => (
-            <Reveal key={passo.numero} delayMs={index * 70}>
+          {activePreset.passosAtendimento.map((passo, index) => (
+            <Reveal key={passo.titulo} delayMs={index * 70}>
               <div className="h-full bg-[#FAF8F3] border border-[#E5DFD3] rounded-xl p-6 sm:p-7 shadow-[0_4px_16px_rgba(26,26,26,0.03)]">
                 <div className="w-10 h-10 rounded-lg bg-[#F5F0E8] border border-[#E5DFD3] flex items-center justify-center text-sm font-bold text-[#B08D4A] tabular-nums mb-5">
-                  {index + 1}.
+                  {index + 1}
                 </div>
                 <h3 className="text-lg font-semibold tracking-[-0.01em] text-[#1A1A1A] mb-2.5">
-                  {index + 1}. {passo.titulo}
+                  {passo.titulo}
                 </h3>
                 <p className="text-sm leading-[1.65] text-[#6B6B6B]">
                   {passo.descricao}
@@ -42,7 +42,7 @@ export function HowItWorksSection(): ReactElement {
               <Globe className="w-4 h-4 shrink-0" aria-hidden="true" />
             </div>
             <p className="text-sm font-medium text-[#1A1A1A]">
-              {siteConfig.modalidadeAtendimento}
+              {activePreset.modalidadeAtendimento}
             </p>
           </div>
         </Reveal>

@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react';
 import { Award, MapPin, ShieldCheck, User } from 'lucide-react';
-import { siteConfig } from '../siteConfig';
+import { activePreset, siteConfig } from '../siteConfig';
 import { Reveal } from './Reveal';
 
 export function AboutSection(): ReactElement {
@@ -39,7 +39,7 @@ export function AboutSection(): ReactElement {
               Sobre mim
             </h2>
             <p className="mt-4 text-[15px] leading-[1.75] text-[#6B6B6B] max-w-[540px]">
-              {siteConfig.sobre}
+              {activePreset.sobre}
             </p>
           </Reveal>
 

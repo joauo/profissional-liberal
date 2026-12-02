@@ -1,12 +1,16 @@
 import type { ReactElement } from 'react';
-import { siteConfig } from '../siteConfig';
+import { activePreset } from '../siteConfig';
 import { Reveal } from './Reveal';
 
-// NOTA IMPORTANTE: Os depoimentos abaixo vêm de `siteConfig.depoimentos` e são
+// NOTA IMPORTANTE: Os depoimentos abaixo vêm de `activePreset.depoimentos` e são
 // apenas exemplos ilustrativos para o template. Substitua por relatos reais
-// autorizados pelos pacientes/clientes ou remova caso seu conselho profissional restrinja.
+// autorizados pelos pacientes/clientes quando `mostrarDepoimentos` estiver ativo.
 
-export function TestimonialsSection(): ReactElement {
+export function TestimonialsSection(): ReactElement | null {
+  if (!activePreset.mostrarDepoimentos) {
+    return null;
+  }
+
   return (
     <section id="depoimentos" className="bg-[#111111] text-[#FAF8F3] py-16 sm:py-20 lg:py-24">
       <div className="max-w-[1180px] mx-auto px-5 sm:px-8">
@@ -21,8 +25,8 @@ export function TestimonialsSection(): ReactElement {
         </Reveal>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {/* Exemplos de depoimentos a substituir no arquivo src/siteConfig.ts */}
-          {siteConfig.depoimentos.map((depoimento, index) => (
+          {/* Exemplos de depoimentos a substituir em `presets[profissaoAtiva]` no arquivo src/siteConfig.ts */}
+          {activePreset.depoimentos.map((depoimento, index) => (
             <Reveal key={`${depoimento.nome}-${index}`} delayMs={index * 70}>
               <article className="h-full bg-[#1A1A1A] border border-[#2A2824] rounded-xl p-6 sm:p-7 flex flex-col justify-between">
                 <div>

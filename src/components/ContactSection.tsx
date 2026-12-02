@@ -1,6 +1,6 @@
 import { useState, type FormEvent, type ReactElement } from 'react';
 import { Clock, Instagram, Mail, MapPin, Send } from 'lucide-react';
-import { buildWhatsappUrl, siteConfig } from '../siteConfig';
+import { activePreset, buildWhatsappUrl, siteConfig } from '../siteConfig';
 import { Reveal } from './Reveal';
 import { WhatsappIcon } from './WhatsappIcon';
 
@@ -57,13 +57,16 @@ export function ContactSection(): ReactElement {
   return (
     <section id="contato" className="bg-[#F5F0E8] py-16 sm:py-20 lg:py-24">
       <div className="max-w-[1180px] mx-auto px-5 sm:px-8">
-        <Reveal className="text-center max-w-[580px] mx-auto mb-12">
+        <Reveal className="text-center max-w-[600px] mx-auto mb-12">
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B08D4A] mb-3">
-            Atendimento
+            Contato
           </p>
           <h2 className="text-[28px] sm:text-[34px] font-semibold tracking-[-0.02em] text-[#1A1A1A]">
-            Localização e contato
+            {activePreset.contatoTitulo}
           </h2>
+          <p className="mt-3 text-sm sm:text-[15px] leading-[1.65] text-[#6B6B6B]">
+            {activePreset.contatoSubtitulo}
+          </p>
           <div className="w-10 h-[2px] bg-[#B08D4A] mx-auto mt-4 rounded-full" aria-hidden="true" />
         </Reveal>
 

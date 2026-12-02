@@ -1,6 +1,6 @@
 import { useState, type ReactElement } from 'react';
 import { Menu, X } from 'lucide-react';
-import { buildWhatsappUrl, NAV_LINKS, siteConfig } from '../siteConfig';
+import { buildWhatsappUrl, getVisibleNavLinks, siteConfig } from '../siteConfig';
 import { WhatsappIcon } from './WhatsappIcon';
 
 interface HeaderProps {
@@ -11,6 +11,7 @@ interface HeaderProps {
 export function Header({ activeSection, onNavigate }: HeaderProps): ReactElement {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const whatsappUrl = buildWhatsappUrl();
+  const navLinks = getVisibleNavLinks();
 
   const handleNavClick = (href: string) => {
     setMobileMenuOpen(false);
@@ -32,7 +33,7 @@ export function Header({ activeSection, onNavigate }: HeaderProps): ReactElement
         </a>
 
         <nav aria-label="Navegação principal" className="hidden lg:flex items-center gap-5 xl:gap-6">
-          {NAV_LINKS.map((item) => {
+          {navLinks.map((item) => {
             const isActive = activeSection === item.id;
             return (
               <a
@@ -86,7 +87,7 @@ export function Header({ activeSection, onNavigate }: HeaderProps): ReactElement
       {mobileMenuOpen && (
         <div className="lg:hidden border-t border-[#E5DFD3] bg-[#FAF8F3] px-5 py-4 shadow-sm">
           <nav aria-label="Navegação mobile" className="flex flex-col">
-            {NAV_LINKS.map((item) => {
+            {navLinks.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <a

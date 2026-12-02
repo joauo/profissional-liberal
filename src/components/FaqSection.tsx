@@ -1,6 +1,6 @@
 import { useState, type ReactElement } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { siteConfig } from '../siteConfig';
+import { activePreset } from '../siteConfig';
 import { Reveal } from './Reveal';
 
 export function FaqSection(): ReactElement {
@@ -24,7 +24,7 @@ export function FaqSection(): ReactElement {
         </Reveal>
 
         <div className="space-y-3">
-          {siteConfig.perguntasFrequentes.map((item, index) => {
+          {activePreset.perguntasFrequentes.map((item, index) => {
             const isOpen = openIndex === index;
             const panelId = `faq-panel-${index}`;
             const buttonId = `faq-button-${index}`;

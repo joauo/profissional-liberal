@@ -1,17 +1,30 @@
 // ============================================================================
 // CONFIGURAÇÃO ÚNICA DO SITE (EDITE APENAS ESTE ARQUIVO PARA PERSONALIZAR)
 // ============================================================================
-// Todos os textos, contatos, serviços, depoimentos, FAQ e endereço exibidos no
-// site são carregados exclusivamente a partir do objeto `siteConfig` abaixo.
+// 1. Para trocar a profissão do template, altere `profissaoAtiva` abaixo para:
+//    "psicologo" | "nutricionista" | "fisioterapeuta" | "advogado"
+// 2. Para colocar os dados reais do profissional, edite os campos comuns no
+//    objeto `siteConfig` e, se desejar, ajuste os textos dentro de `presets`.
+
+export type ProfissaoKey = 'psicologo' | 'nutricionista' | 'fisioterapeuta' | 'advogado';
+
+export type ServicoIconKey =
+  | 'heart'
+  | 'compass'
+  | 'calendar'
+  | 'video'
+  | 'apple'
+  | 'activity'
+  | 'scale'
+  | 'shield';
 
 export interface ServicoConfig {
-  id: 'escuta' | 'acolhimento' | 'orientacao' | 'acompanhamento';
+  icon: ServicoIconKey;
   titulo: string;
   descricao: string;
 }
 
 export interface PassoConfig {
-  numero: string;
   titulo: string;
   descricao: string;
 }
@@ -27,173 +40,473 @@ export interface FaqConfig {
   resposta: string;
 }
 
-export interface SiteConfig {
-  nome: string;
-  profissao: string;
-  registro: string;
-  fraseDestaque: string;
+export interface ProfessionPreset {
+  profissaoLabel: string;
+  tituloHeroPrefixo: string;
+  tituloHeroDestaque: string;
   subtituloHero: string;
+  botaoPrincipal: string;
+  botaoSecundario: string;
+  linhaDiscretaHero: string;
+  sobre: string;
+  servicos: ServicoConfig[];
+  passosAtendimento: PassoConfig[];
+  modalidadeAtendimento: string;
+  mostrarDepoimentos: boolean;
+  // EXEMPLOS ILUSTRATIVOS — substitua por relatos reais autorizados quando `mostrarDepoimentos` for true.
+  depoimentos: DepoimentoConfig[];
+  perguntasFrequentes: FaqConfig[];
+  contatoTitulo: string;
+  contatoSubtitulo: string;
+}
+
+export interface SiteConfig {
+  profissaoAtiva: ProfissaoKey;
+  nome: string;
+  registro: string;
   whatsapp: string;
   mensagemPadraoWhatsapp: string;
   instagram: string;
   instagramUrl: string;
   email: string;
   fotoUrl: string;
-  sobre: string;
   anosExperiencia: string;
   localizacaoResumo: string;
-  servicos: ServicoConfig[];
-  passosAtendimento: PassoConfig[];
-  modalidadeAtendimento: string;
-  depoimentos: DepoimentoConfig[];
-  perguntasFrequentes: FaqConfig[];
   endereco: string;
   horario: string;
   mapaEmbedUrl: string;
 }
 
 export const siteConfig: SiteConfig = {
-  // 1. Identificação do profissional
+  // Troque aqui a profissão padrão do template:
+  // "psicologo" | "nutricionista" | "fisioterapeuta" | "advogado"
+  profissaoAtiva: 'psicologo',
+
+  // Dados pessoais do profissional (comuns a todos os presets)
   nome: 'Dra. Marina Vasconcelos',
-  profissao: 'Psicóloga Clínica', // Ex.: Psicólogo Clínico, Nutricionista, Fisioterapeuta, Advogado
-  registro: 'CRP 10/00000', // Ex.: CRP, CRN, OAB ou CREFITO
-
-  // 2. Hero (a última palavra da frase de destaque é destacada automaticamente em dourado)
-  fraseDestaque: 'Um espaço seguro de escuta, acolhimento e cuidado contínuo.',
-  subtituloHero:
-    'Atendimento individualizado para jovens e adultos, com foco em escuta ética, clareza e bem-estar no dia a dia.',
-
-  // 3. Canais de contato (WhatsApp apenas números no formato internacional: 55 + DDD + número)
-  whatsapp: '5591900000000',
+  registro: 'CRP 10/00000', // Ex.: CRP 10/00000, CRN 0000, CREFITO 00000-F, OAB/PA 00000
+  whatsapp: '5591900000000', // Formato internacional só números: 55 + DDD + número
   mensagemPadraoWhatsapp:
-    'Olá! Vi seu site e gostaria de saber mais sobre o atendimento.',
-  instagram: '@marinavasconcelos.psi',
+    'Olá! Vi seu site e gostaria de agendar uma primeira conversa.',
+  instagram: '@marinavasconcelos',
   instagramUrl: 'https://instagram.com',
   email: 'contato@marinavasconcelos.com.br',
-
-  // 4. Foto do profissional (deixe "" para usar a moldura elegante com iniciais ou informe "/foto.jpg")
-  fotoUrl: '',
-
-  // 5. Seção Sobre
-  sobre:
-    'Sou profissional autônoma dedicada a oferecer um atendimento humano, ético e estruturado às necessidades individuais de cada pessoa. Ao longo da minha trajetória clínica, busco construir um ambiente de confiança e respeito, respeitando o ritmo e a história de quem me procura.',
+  fotoUrl: '', // Deixe "" para exibir a moldura com iniciais ou informe "/foto.jpg"
   anosExperiencia: '8+',
   localizacaoResumo: 'Belém – PA',
-
-  // 6. Lista de 4 serviços (placeholders fáceis de adaptar para qualquer área)
-  servicos: [
-    {
-      id: 'escuta',
-      titulo: 'Atendimento Individual',
-      descricao:
-        'Sessões personalizadas com foco nas suas demandas atuais, conduzidas em ambiente sigiloso e acolhedor.',
-    },
-    {
-      id: 'acolhimento',
-      titulo: 'Avaliação e Escuta Inicial',
-      descricao:
-        'Primeiro encontro voltado para compreender sua história, alinhar expectativas e definir os próximos passos.',
-    },
-    {
-      id: 'orientacao',
-      titulo: 'Acompanhamento Contínuo',
-      descricao:
-        'Encontros periódicos estruturados para oferecer suporte consistente nas diferentes fases da sua rotina.',
-    },
-    {
-      id: 'acompanhamento',
-      titulo: 'Atendimento Presencial e Online',
-      descricao:
-        'Flexibilidade para realizar suas sessões no consultório em Belém ou por videochamada segura.',
-    },
-  ],
-
-  // 7. Como funciona o atendimento (3 passos)
-  passosAtendimento: [
-    {
-      numero: '01',
-      titulo: 'Você chama no WhatsApp',
-      descricao:
-        'Envie uma mensagem rápida pelo botão do site informando seu nome e se prefere atendimento presencial ou online.',
-    },
-    {
-      numero: '02',
-      titulo: 'Agendamos o melhor horário',
-      descricao:
-        'Alinhamos os dias e horários disponíveis na agenda e compartilhamos todas as orientações para a sessão.',
-    },
-    {
-      numero: '03',
-      titulo: 'Realizamos o atendimento',
-      descricao:
-        'Nos encontramos no consultório ou pela sala de vídeo no horário combinado, com total pontualidade e privacidade.',
-    },
-  ],
-  modalidadeAtendimento:
-    'Atendimento presencial em Belém – PA e online por videochamada para todo o Brasil.',
-
-  // 8. Depoimentos
-  // EXEMPLOS ILUSTRATIVOS — substitua por relatos reais autorizados ou ajuste conforme as normas do seu conselho profissional.
-  depoimentos: [
-    {
-      texto:
-        'Desde o primeiro contato pelo WhatsApp me senti muito bem acolhida. As orientações foram claras e o ambiente transmite muita tranquilidade.',
-      nome: 'Camila Ferreira',
-      cidade: 'Belém – PA',
-    },
-    {
-      texto:
-        'Profissional atenciosa, pontual e muito cuidadosa na escuta. A opção de atendimento online facilitou bastante para manter minha rotina.',
-      nome: 'Rafael Mendonça',
-      cidade: 'Ananindeua – PA',
-    },
-    {
-      texto:
-        'O consultório é muito bem localizado e confortável. Todo o processo de agendamento foi simples e transparente desde o início.',
-      nome: 'Juliana Ribeiro',
-      cidade: 'Belém – PA',
-    },
-  ],
-
-  // 9. Perguntas frequentes (5 itens: valor, duração, formato, agendamento, cancelamento)
-  perguntasFrequentes: [
-    {
-      pergunta: 'Qual é o valor do atendimento?',
-      resposta:
-        'Os valores são informados diretamente pelo WhatsApp antes da confirmação do horário, de forma transparente e de acordo com a modalidade escolhida.',
-    },
-    {
-      pergunta: 'Qual é a duração de cada sessão?',
-      resposta:
-        'Cada atendimento tem duração média de 50 minutos, com horário reservado exclusivamente para você.',
-    },
-    {
-      pergunta: 'O atendimento é presencial ou online?',
-      resposta:
-        'Realizo atendimentos tanto presenciais, no consultório no bairro de Nazaré em Belém, quanto online por plataforma de vídeo segura e sigilosa.',
-    },
-    {
-      pergunta: 'Como faço para agendar um horário?',
-      resposta:
-        'Basta clicar em qualquer botão "Agendar pelo WhatsApp" nesta página ou preencher o formulário de contato ao final para iniciar a conversa e verificar os horários disponíveis.',
-    },
-    {
-      pergunta: 'Como funciona o cancelamento ou remarcação?',
-      resposta:
-        'Caso precise alterar ou cancelar seu horário, pedimos que avise pelo WhatsApp com pelo menos 24 horas de antecedência para podermos reagendar sem custo.',
-    },
-  ],
-
-  // 10. Endereço, horário e mapa
   endereco: 'Av. Nazaré, 1000, sala 502 – Nazaré, Belém – PA, 66035-170',
   horario: 'Segunda a sexta, 8h às 18h',
   mapaEmbedUrl:
     'https://www.google.com/maps?q=Av.+Nazar%C3%A9,+1000,+Nazar%C3%A9,+Bel%C3%A9m+-+PA,+66035-170&output=embed',
 };
 
-// ============================================================================
-// FUNÇÕES AUXILIARES DERIVADAS DO `siteConfig`
-// ============================================================================
+export const presets: Record<ProfissaoKey, ProfessionPreset> = {
+  psicologo: {
+    profissaoLabel: 'Psicóloga Clínica',
+    tituloHeroPrefixo: 'Um espaço seguro para ',
+    tituloHeroDestaque: 'cuidar de você',
+    subtituloHero:
+      'Terapia individual para jovens e adultos, presencial em Belém ou online. Primeira conversa pelo WhatsApp, sem compromisso.',
+    botaoPrincipal: 'Agendar minha primeira conversa',
+    botaoSecundario: 'Conhecer o atendimento',
+    linhaDiscretaHero:
+      'Resposta em até 24h • Presencial e online • Sigilo e ética profissional',
+    sobre:
+      'Trabalho com uma escuta atenta, acolhedora e respeitosa, construída no ritmo de cada pessoa. No consultório ou online, você encontra um ambiente tranquilo e sigiloso para falar sobre o que está vivendo, sem julgamentos. Meu compromisso é oferecer acompanhamento ético e próximo para apoiar suas escolhas no dia a dia.',
+    servicos: [
+      {
+        icon: 'heart',
+        titulo: 'Terapia individual',
+        descricao:
+          'Sessões voltadas para jovens e adultos em um espaço de escuta segura e sigilosa.',
+      },
+      {
+        icon: 'compass',
+        titulo: 'Primeira consulta de acolhimento',
+        descricao:
+          'Um encontro inicial para você contar o que busca e tirar dúvidas sobre o processo.',
+      },
+      {
+        icon: 'calendar',
+        titulo: 'Acompanhamento contínuo',
+        descricao:
+          'Encontros semanais com horário reservado para sustentar seu cuidado ao longo do tempo.',
+      },
+      {
+        icon: 'video',
+        titulo: 'Atendimento online',
+        descricao:
+          'Sessões por videochamada com a mesma privacidade e atenção do encontro presencial.',
+      },
+    ],
+    passosAtendimento: [
+      {
+        titulo: 'Você me chama no WhatsApp',
+        descricao:
+          'Mande uma mensagem simples dizendo se prefere atendimento presencial em Belém ou online.',
+      },
+      {
+        titulo: 'Combinamos o melhor horário',
+        descricao:
+          'Alinhamos os horários disponíveis na semana e passo todas as orientações para o primeiro encontro.',
+      },
+      {
+        titulo: 'Começamos o atendimento',
+        descricao:
+          'Nos encontramos no consultório ou por vídeo, no horário combinado e em total privacidade.',
+      },
+    ],
+    modalidadeAtendimento:
+      'Atendimento presencial no bairro de Nazaré, em Belém – PA, e online para todo o Brasil.',
+    mostrarDepoimentos: false,
+    depoimentos: [],
+    perguntasFrequentes: [
+      {
+        pergunta: 'Qual é o valor da sessão?',
+        resposta:
+          'O valor é informado diretamente pelo WhatsApp antes de qualquer agendamento, de forma clara e sem compromisso.',
+      },
+      {
+        pergunta: 'Quanto tempo dura cada atendimento?',
+        resposta:
+          'Cada sessão dura cerca de 50 minutos, com horário exclusivo reservado para você.',
+      },
+      {
+        pergunta: 'Posso escolher entre presencial e online?',
+        resposta:
+          'Sim. Você pode realizar suas sessões no consultório em Belém ou por videochamada, mantendo a mesma regularidade.',
+      },
+      {
+        pergunta: 'Como faço para agendar minha primeira conversa?',
+        resposta:
+          'É só clicar no botão de WhatsApp desta página ou preencher o formulário abaixo para combinarmos o melhor horário.',
+      },
+      {
+        pergunta: 'E se eu precisar remarcar ou cancelar?',
+        resposta:
+          'Basta avisar pelo WhatsApp com pelo menos 24 horas de antecedência para ajustarmos um novo horário.',
+      },
+    ],
+    contatoTitulo: 'Vamos conversar?',
+    contatoSubtitulo:
+      'Me conte rapidamente o que você procura e eu respondo para combinarmos o melhor horário.',
+  },
+
+  nutricionista: {
+    profissaoLabel: 'Nutricionista Clínica',
+    tituloHeroPrefixo: 'Alimentação leve e possível para a ',
+    tituloHeroDestaque: 'sua rotina',
+    subtituloHero:
+      'Acompanhamento nutricional individualizado em Belém ou online, sem dietas restritivas. Tire suas dúvidas pelo WhatsApp.',
+    botaoPrincipal: 'Agendar minha primeira consulta',
+    botaoSecundario: 'Conhecer o atendimento',
+    linhaDiscretaHero:
+      'Resposta em até 24h • Presencial e online • Plano alimentar individualizado',
+    sobre:
+      'Acredito em uma nutrição prática, respeitando seus gostos, sua rotina e a sua história com a comida. Nas consultas, conversamos sem pressa para entender seus hábitos e construir combinados possíveis de manter. Você encontra escuta atenta, orientações claras e acompanhamento próximo em cada etapa.',
+    servicos: [
+      {
+        icon: 'apple',
+        titulo: 'Consulta nutricional completa',
+        descricao:
+          'Avaliação dos seus hábitos, rotina e preferências para montar um plano possível.',
+      },
+      {
+        icon: 'compass',
+        titulo: 'Reeducação alimentar',
+        descricao:
+          'Mudanças graduais e sustentáveis para melhorar sua relação diária com a comida.',
+      },
+      {
+        icon: 'calendar',
+        titulo: 'Acompanhamento e retornos',
+        descricao:
+          'Ajustes periódicos conforme a evolução da sua rotina, horários e novas demandas.',
+      },
+      {
+        icon: 'video',
+        titulo: 'Atendimento online',
+        descricao:
+          'Consultas por vídeo com entrega do plano alimentar e suporte prático à distância.',
+      },
+    ],
+    passosAtendimento: [
+      {
+        titulo: 'Você me chama no WhatsApp',
+        descricao:
+          'Envie uma mensagem informando seu objetivo principal e a preferência por consulta presencial ou online.',
+      },
+      {
+        titulo: 'Combinamos o melhor horário',
+        descricao:
+          'Escolhemos o dia disponível na agenda e envio as orientações iniciais antes da consulta.',
+      },
+      {
+        titulo: 'Começamos o acompanhamento',
+        descricao:
+          'Na consulta, alinhamos sua rotina e estruturamos juntos um plano alimentar realista.',
+      },
+    ],
+    modalidadeAtendimento:
+      'Atendimento presencial em Belém – PA e online por videochamada para todo o Brasil.',
+    mostrarDepoimentos: true,
+    // EXEMPLOS ILUSTRATIVOS — substitua por depoimentos reais autorizados pelo paciente.
+    depoimentos: [
+      {
+        texto:
+          'As orientações foram muito fáceis de aplicar na minha rotina de trabalho. Não senti aquela pressão de dieta impossível.',
+        nome: 'Camila Ferreira',
+        cidade: 'Belém – PA',
+      },
+      {
+        texto:
+          'Consulta muito clara e sem terrorismo alimentar. O plano foi montado com coisas que eu realmente gosto de comer.',
+        nome: 'Rafael Mendonça',
+        cidade: 'Ananindeua – PA',
+      },
+      {
+        texto:
+          'Fiz o acompanhamento online e toda a comunicação pelo WhatsApp para agendar e tirar dúvidas foi super tranquila.',
+        nome: 'Juliana Ribeiro',
+        cidade: 'Belém – PA',
+      },
+    ],
+    perguntasFrequentes: [
+      {
+        pergunta: 'Qual é o valor da consulta?',
+        resposta:
+          'Os valores e modalidades de acompanhamento são informados diretamente pelo WhatsApp antes do agendamento.',
+      },
+      {
+        pergunta: 'Quanto tempo dura a consulta?',
+        resposta:
+          'A primeira consulta dura cerca de 60 minutos para conhecermos sua rotina com calma.',
+      },
+      {
+        pergunta: 'A consulta online funciona da mesma forma?',
+        resposta:
+          'Sim. Fazemos a conversa por videochamada e você recebe todo o material e plano alimentar em formato digital.',
+      },
+      {
+        pergunta: 'Como faço para agendar?',
+        resposta:
+          'Clique no botão de WhatsApp ou envie uma mensagem pelo formulário abaixo para verificar os horários da semana.',
+      },
+      {
+        pergunta: 'Como funciona a remarcação ou cancelamento?',
+        resposta:
+          'Pedimos apenas que avise pelo WhatsApp com pelo menos 24 horas de antecedência para ajustarmos a agenda.',
+      },
+    ],
+    contatoTitulo: 'Vamos conversar?',
+    contatoSubtitulo:
+      'Me conte rapidamente o que você procura e eu respondo para combinarmos o melhor horário.',
+  },
+
+  fisioterapeuta: {
+    profissaoLabel: 'Fisioterapeuta',
+    tituloHeroPrefixo: 'Mais conforto e segurança para o ',
+    tituloHeroDestaque: 'seu movimento',
+    subtituloHero:
+      'Avaliação e sessões de fisioterapia individualizadas em Belém, com foco em cuidado atento e respeito aos seus limites.',
+    botaoPrincipal: 'Agendar minha avaliação',
+    botaoSecundario: 'Conhecer o atendimento',
+    linhaDiscretaHero:
+      'Resposta em até 24h • Atendimento individual • Avaliação criteriosa',
+    sobre:
+      'Atuo com fisioterapia individualizada, dedicando atenção integral a cada pessoa durante toda a sessão. No consultório, você encontra uma avaliação cuidadosa para entender o que limita sua rotina e construir um plano de cuidado seguro. Meu foco é trabalhar com transparência, respeito ao seu ritmo e clareza em cada passo.',
+    servicos: [
+      {
+        icon: 'activity',
+        titulo: 'Avaliação funcional inicial',
+        descricao:
+          'Exame detalhado da sua queixa e rotina para planejar as sessões com segurança.',
+      },
+      {
+        icon: 'heart',
+        titulo: 'Atendimento individualizado',
+        descricao:
+          'Sessões acompanhadas do início ao fim, adaptadas ao seu momento e conforto.',
+      },
+      {
+        icon: 'calendar',
+        titulo: 'Reabilitação e acompanhamento',
+        descricao:
+          'Condutas progressivas para recuperar mobilidade e segurança nas atividades diárias.',
+      },
+      {
+        icon: 'compass',
+        titulo: 'Prevenção e orientações',
+        descricao:
+          'Ajustes simples de postura, carga e movimento para cuidar do corpo no dia a dia.',
+      },
+    ],
+    passosAtendimento: [
+      {
+        titulo: 'Você me chama no WhatsApp',
+        descricao:
+          'Conte brevemente o que está sentindo ou se já possui encaminhamento médico.',
+      },
+      {
+        titulo: 'Combinamos o melhor horário',
+        descricao:
+          'Definimos o horário da avaliação no consultório e envio as orientações para o dia.',
+      },
+      {
+        titulo: 'Começamos o cuidado',
+        descricao:
+          'Realizamos a avaliação e iniciamos as sessões respeitando sempre o seu ritmo.',
+      },
+    ],
+    modalidadeAtendimento:
+      'Atendimento presencial no bairro de Nazaré, em Belém – PA, com horário exclusivo por paciente.',
+    mostrarDepoimentos: true,
+    // EXEMPLOS ILUSTRATIVOS — substitua por depoimentos reais autorizados pelo paciente.
+    depoimentos: [
+      {
+        texto:
+          'Atendimento muito atencioso e sem pressa. Cada exercício foi explicado com calma e respeito ao meu limite.',
+        nome: 'Marcos Oliveira',
+        cidade: 'Belém – PA',
+      },
+      {
+        texto:
+          'Gostei muito de ter acompanhamento individual durante toda a sessão. O espaço é limpo, organizado e acolhedor.',
+        nome: 'Patrícia Lima',
+        cidade: 'Belém – PA',
+      },
+      {
+        texto:
+          'Desde a marcação pelo WhatsApp até a primeira avaliação fui muito bem atendido, com total pontualidade.',
+        nome: 'Eduardo Santos',
+        cidade: 'Ananindeua – PA',
+      },
+    ],
+    perguntasFrequentes: [
+      {
+        pergunta: 'Qual é o valor da avaliação e das sessões?',
+        resposta:
+          'Os valores da avaliação inicial e dos planos de atendimento são informados diretamente pelo WhatsApp.',
+      },
+      {
+        pergunta: 'Quanto tempo dura cada sessão?',
+        resposta:
+          'Cada atendimento tem duração média de 50 minutos, de forma individualizada.',
+      },
+      {
+        pergunta: 'Preciso de encaminhamento médico para agendar?',
+        resposta:
+          'Não é obrigatório para a avaliação inicial. Se você já tiver exames ou encaminhamento, pode trazê-los no dia.',
+      },
+      {
+        pergunta: 'Como faço para agendar um horário?',
+        resposta:
+          'Clique no botão de WhatsApp ou preencha o formulário de contato para combinarmos o melhor dia.',
+      },
+      {
+        pergunta: 'Como funciona o cancelamento ou remarcação?',
+        resposta:
+          'Caso precise mudar seu horário, avise pelo WhatsApp com pelo menos 24 horas de antecedência.',
+      },
+    ],
+    contatoTitulo: 'Vamos conversar?',
+    contatoSubtitulo:
+      'Me conte rapidamente o que você procura e eu respondo para combinarmos o melhor horário.',
+  },
+
+  advogado: {
+    profissaoLabel: 'Advogado',
+    tituloHeroPrefixo: 'Orientação jurídica clara para ',
+    tituloHeroDestaque: 'suas decisões',
+    subtituloHero:
+      'Atendimento jurídico direto e transparente em Belém ou online. Envie sua dúvida pelo WhatsApp para agendar uma conversa inicial.',
+    botaoPrincipal: 'Agendar consulta inicial',
+    botaoSecundario: 'Conhecer o atendimento',
+    linhaDiscretaHero:
+      'Resposta em até 24h • Presencial e online • Sigilo profissional',
+    sobre:
+      'Atuo oferecendo atendimento jurídico próximo, direto e sem linguagem complicada, para que você entenda cada cenário com segurança. Nas consultas, ouço sua demanda com atenção para apresentar os caminhos possíveis de forma transparente. Meu trabalho é pautado pela ética profissional, clareza na comunicação e cuidado com cada detalhe.',
+    servicos: [
+      {
+        icon: 'scale',
+        titulo: 'Consulta jurídica inicial',
+        descricao:
+          'Análise clara do seu caso para explicar direitos, riscos e próximos passos possíveis.',
+      },
+      {
+        icon: 'shield',
+        titulo: 'Análise e revisão de contratos',
+        descricao:
+          'Leitura cuidadosa de cláusulas e acordos para trazer mais segurança antes de assinar.',
+      },
+      {
+        icon: 'compass',
+        titulo: 'Atuação preventiva e consultiva',
+        descricao:
+          'Orientação contínua para evitar conflitos e tomar decisões bem fundamentadas.',
+      },
+      {
+        icon: 'video',
+        titulo: 'Atendimento presencial e online',
+        descricao:
+          'Reuniões no escritório em Belém ou por videochamada com total sigilo profissional.',
+      },
+    ],
+    passosAtendimento: [
+      {
+        titulo: 'Você me chama no WhatsApp',
+        descricao:
+          'Relate brevemente o tema da sua dúvida e informe se prefere reunião presencial ou online.',
+      },
+      {
+        titulo: 'Combinamos o melhor horário',
+        descricao:
+          'Agendamos a consulta inicial e informo previamente quais documentos vale separar.',
+      },
+      {
+        titulo: 'Realizamos o atendimento',
+        descricao:
+          'Conversamos sobre sua situação de forma objetiva para definir os próximos encaminhamentos.',
+      },
+    ],
+    modalidadeAtendimento:
+      'Atendimento presencial em Belém – PA e por videochamada para todo o Brasil.',
+    mostrarDepoimentos: false,
+    depoimentos: [],
+    perguntasFrequentes: [
+      {
+        pergunta: 'A consulta inicial tem custo?',
+        resposta:
+          'Os honorários da consulta inicial são informados de forma transparente pelo WhatsApp antes da confirmação do horário.',
+      },
+      {
+        pergunta: 'Quanto tempo dura a reunião de atendimento?',
+        resposta:
+          'A consulta dura em média 50 minutos, tempo dedicado para ouvir seu relato e analisar os documentos iniciais.',
+      },
+      {
+        pergunta: 'O atendimento pode ser totalmente online?',
+        resposta:
+          'Sim. Realizamos reuniões por videochamada com a mesma confidencialidade do encontro presencial no escritório.',
+      },
+      {
+        pergunta: 'Como faço para agendar um horário?',
+        resposta:
+          'Basta clicar no botão de WhatsApp ou enviar seus dados pelo formulário abaixo para alinharmos a agenda.',
+      },
+      {
+        pergunta: 'Como funciona o reagendamento?',
+        resposta:
+          'Se surgir algum imprevisto, avise pelo WhatsApp com antecedência mínima de 24 horas para escolhermos outra data.',
+      },
+    ],
+    contatoTitulo: 'Vamos conversar?',
+    contatoSubtitulo:
+      'Me conte rapidamente o que você procura e eu respondo para combinarmos o melhor horário.',
+  },
+};
+
+export const activePreset: ProfessionPreset = presets[siteConfig.profissaoAtiva];
 
 export function buildWhatsappUrl(customMessage?: string): string {
   const cleanPhone = siteConfig.whatsapp.replace(/\D/g, '');
@@ -213,12 +526,28 @@ export function getInitials(fullName: string): string {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase();
 }
 
-export const NAV_LINKS = [
-  { id: 'inicio', label: 'Início', href: '#inicio' },
-  { id: 'sobre', label: 'Sobre', href: '#sobre' },
-  { id: 'servicos', label: 'Serviços', href: '#servicos' },
-  { id: 'como-funciona', label: 'Como funciona', href: '#como-funciona' },
-  { id: 'depoimentos', label: 'Depoimentos', href: '#depoimentos' },
-  { id: 'duvidas', label: 'Dúvidas', href: '#duvidas' },
-  { id: 'contato', label: 'Contato', href: '#contato' },
-] as const;
+export interface NavLinkItem {
+  id: string;
+  label: string;
+  href: string;
+}
+
+export function getVisibleNavLinks(): NavLinkItem[] {
+  const links: NavLinkItem[] = [
+    { id: 'inicio', label: 'Início', href: '#inicio' },
+    { id: 'sobre', label: 'Sobre', href: '#sobre' },
+    { id: 'servicos', label: 'Serviços', href: '#servicos' },
+    { id: 'como-funciona', label: 'Como funciona', href: '#como-funciona' },
+  ];
+
+  if (activePreset.mostrarDepoimentos) {
+    links.push({ id: 'depoimentos', label: 'Depoimentos', href: '#depoimentos' });
+  }
+
+  links.push(
+    { id: 'duvidas', label: 'Dúvidas', href: '#duvidas' },
+    { id: 'contato', label: 'Contato', href: '#contato' }
+  );
+
+  return links;
+}

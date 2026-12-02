@@ -1,19 +1,36 @@
 import type { ReactElement } from 'react';
-import { CalendarCheck, Compass, HeartHandshake, MessageSquareHeart } from 'lucide-react';
-import { siteConfig, type ServicoConfig } from '../siteConfig';
+import {
+  Activity,
+  Apple,
+  CalendarCheck,
+  Compass,
+  HeartHandshake,
+  Scale,
+  ShieldCheck,
+  Video,
+} from 'lucide-react';
+import { activePreset, type ServicoIconKey } from '../siteConfig';
 import { Reveal } from './Reveal';
 
-function renderServiceIcon(id: ServicoConfig['id']): ReactElement {
+function renderServiceIcon(icon: ServicoIconKey): ReactElement {
   const className = 'w-6 h-6 text-[#B08D4A] stroke-[1.7]';
-  switch (id) {
-    case 'escuta':
-      return <MessageSquareHeart className={className} aria-hidden="true" />;
-    case 'acolhimento':
+  switch (icon) {
+    case 'heart':
       return <HeartHandshake className={className} aria-hidden="true" />;
-    case 'orientacao':
+    case 'compass':
       return <Compass className={className} aria-hidden="true" />;
-    case 'acompanhamento':
+    case 'calendar':
       return <CalendarCheck className={className} aria-hidden="true" />;
+    case 'video':
+      return <Video className={className} aria-hidden="true" />;
+    case 'apple':
+      return <Apple className={className} aria-hidden="true" />;
+    case 'activity':
+      return <Activity className={className} aria-hidden="true" />;
+    case 'scale':
+      return <Scale className={className} aria-hidden="true" />;
+    case 'shield':
+      return <ShieldCheck className={className} aria-hidden="true" />;
   }
 }
 
@@ -32,11 +49,11 @@ export function ServicesSection(): ReactElement {
         </Reveal>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {siteConfig.servicos.map((servico, index) => (
-            <Reveal key={servico.id} delayMs={index * 60}>
+          {activePreset.servicos.map((servico, index) => (
+            <Reveal key={servico.titulo} delayMs={index * 60}>
               <article className="h-full bg-[#1A1A1A] border border-[#2A2824] hover:border-[#B08D4A]/50 rounded-xl p-6 sm:p-7 transition-colors duration-200 flex flex-col">
                 <div className="w-11 h-11 rounded-lg bg-[#111111] border border-[#2E2A23] flex items-center justify-center mb-5 shrink-0">
-                  {renderServiceIcon(servico.id)}
+                  {renderServiceIcon(servico.icon)}
                 </div>
                 <h3 className="text-lg font-semibold tracking-[-0.01em] text-[#FAF8F3] mb-2.5">
                   {servico.titulo}

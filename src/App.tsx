@@ -9,16 +9,16 @@ import { HeroSection } from './components/HeroSection';
 import { HowItWorksSection } from './components/HowItWorksSection';
 import { ServicesSection } from './components/ServicesSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
-import { NAV_LINKS, siteConfig } from './siteConfig';
+import { activePreset, getVisibleNavLinks, siteConfig } from './siteConfig';
 
 export default function App(): ReactElement {
   const [activeSection, setActiveSection] = useState<string>('inicio');
 
   useEffect(() => {
-    const pageTitle = `${siteConfig.nome} | ${siteConfig.profissao} em ${siteConfig.localizacaoResumo}`;
+    const pageTitle = `${siteConfig.nome} | ${activePreset.profissaoLabel} em ${siteConfig.localizacaoResumo}`;
     document.title = pageTitle;
 
-    const descriptionText = `${siteConfig.subtituloHero} Atendimento com ${siteConfig.nome} (${siteConfig.registro}) em ${siteConfig.localizacaoResumo}.`;
+    const descriptionText = `${activePreset.subtituloHero} Atendimento com ${siteConfig.nome} (${siteConfig.registro}) em ${siteConfig.localizacaoResumo}.`;
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
       metaDesc.setAttribute('content', descriptionText);
@@ -34,7 +34,7 @@ export default function App(): ReactElement {
   }, []);
 
   useEffect(() => {
-    const sectionIds = NAV_LINKS.map((item) => item.id);
+    const sectionIds = getVisibleNavLinks().map((item) => item.id);
 
     const handleScroll = () => {
       const scrollY = window.scrollY + 140;
@@ -76,7 +76,7 @@ export default function App(): ReactElement {
         <AboutSection />
         <ServicesSection />
         <HowItWorksSection />
-        <TestimonialsSection />
+        {activePreset.mostrarDepoimentos && <TestimonialsSection />}
         <FaqSection />
         <ContactSection />
       </main>

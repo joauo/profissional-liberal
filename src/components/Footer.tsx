@@ -1,12 +1,14 @@
 import type { ReactElement } from 'react';
 import { Instagram } from 'lucide-react';
-import { NAV_LINKS, siteConfig } from '../siteConfig';
+import { activePreset, getVisibleNavLinks, siteConfig } from '../siteConfig';
 
 interface FooterProps {
   onNavigate: (href: string) => void;
 }
 
 export function Footer({ onNavigate }: FooterProps): ReactElement {
+  const navLinks = getVisibleNavLinks();
+
   return (
     <footer className="bg-[#111111] text-[#FAF8F3] border-t border-[#24221E] py-10">
       <div className="max-w-[1180px] mx-auto px-5 sm:px-8">
@@ -16,12 +18,12 @@ export function Footer({ onNavigate }: FooterProps): ReactElement {
               {siteConfig.nome}
             </p>
             <p className="text-xs text-[#B8B2A6] mt-1">
-              {siteConfig.profissao} · {siteConfig.registro}
+              {activePreset.profissaoLabel} · {siteConfig.registro}
             </p>
           </div>
 
           <nav aria-label="Navegação do rodapé" className="flex flex-wrap items-center justify-center gap-5">
-            {NAV_LINKS.map((item) => (
+            {navLinks.map((item) => (
               <a
                 key={item.id}
                 href={item.href}
