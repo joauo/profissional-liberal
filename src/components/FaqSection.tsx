@@ -1,7 +1,8 @@
 import { useState, type ReactElement } from 'react';
 import { ChevronDown } from 'lucide-react';
-import { activePreset } from '../siteConfig';
+import { siteConfig } from '../siteConfig';
 import { Reveal } from './Reveal';
+import { SectionHeading } from './SectionHeading';
 
 export function FaqSection(): ReactElement {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
@@ -11,26 +12,23 @@ export function FaqSection(): ReactElement {
   };
 
   return (
-    <section id="duvidas" className="bg-[#FAF8F3] border-y border-[#E5DFD3] py-16 sm:py-20 lg:py-24">
+    <section
+      id="duvidas"
+      className="bg-[#FAF8F3] transition-colors duration-700 border-y border-[#E5DFD3] py-16 sm:py-20 lg:py-24"
+    >
       <div className="max-w-[820px] mx-auto px-5 sm:px-8">
-        <Reveal className="text-center mb-12">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#B08D4A] mb-3">
-            Tire suas dúvidas
-          </p>
-          <h2 className="text-[28px] sm:text-[34px] font-semibold tracking-[-0.02em] text-[#1A1A1A]">
-            Perguntas frequentes
-          </h2>
-          <div className="w-10 h-[2px] bg-[#B08D4A] mx-auto mt-4 rounded-full" aria-hidden="true" />
-        </Reveal>
+        <div className="mb-12">
+          <SectionHeading eyebrow="Tire suas dúvidas" title="Perguntas frequentes" />
+        </div>
 
         <div className="space-y-3">
-          {activePreset.perguntasFrequentes.map((item, index) => {
+          {siteConfig.perguntasFrequentes.map((item, index) => {
             const isOpen = openIndex === index;
             const panelId = `faq-panel-${index}`;
             const buttonId = `faq-button-${index}`;
 
             return (
-              <Reveal key={item.pergunta} delayMs={index * 45}>
+              <Reveal key={item.pergunta} delayMs={index * 80}>
                 <div className="bg-[#F5F0E8] border border-[#E5DFD3] rounded-xl overflow-hidden transition-colors duration-150">
                   <h3>
                     <button

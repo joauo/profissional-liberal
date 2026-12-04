@@ -1,6 +1,6 @@
 import type { ReactElement } from 'react';
 import { Instagram } from 'lucide-react';
-import { activePreset, getVisibleNavLinks, siteConfig } from '../siteConfig';
+import { getVisibleNavLinks, siteConfig } from '../siteConfig';
 
 interface FooterProps {
   onNavigate: (href: string) => void;
@@ -8,6 +8,7 @@ interface FooterProps {
 
 export function Footer({ onNavigate }: FooterProps): ReactElement {
   const navLinks = getVisibleNavLinks();
+  const hasRegistro = siteConfig.registro.trim().length > 0;
 
   return (
     <footer className="bg-[#111111] text-[#FAF8F3] border-t border-[#24221E] py-10">
@@ -18,7 +19,8 @@ export function Footer({ onNavigate }: FooterProps): ReactElement {
               {siteConfig.nome}
             </p>
             <p className="text-xs text-[#B8B2A6] mt-1">
-              {activePreset.profissaoLabel} · {siteConfig.registro}
+              {siteConfig.profissao}
+              {hasRegistro ? ` · ${siteConfig.registro}` : ''}
             </p>
           </div>
 
@@ -43,7 +45,7 @@ export function Footer({ onNavigate }: FooterProps): ReactElement {
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Instagram de ${siteConfig.nome}`}
-            className="w-10 h-10 rounded-lg bg-[#1A1A1A] border border-[#2A2824] hover:border-[#B08D4A] flex items-center justify-center text-[#B08D4A] transition-colors shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4A]"
+            className="w-10 h-10 rounded-lg bg-[#1A1A1A] border border-[#2A2824] hover:border-[#B08D4A] hover:-translate-y-0.5 flex items-center justify-center text-[#B08D4A] transition-all duration-200 shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#B08D4A]"
           >
             <Instagram className="w-4 h-4" aria-hidden="true" />
           </a>

@@ -1,4 +1,4 @@
-import { useState, type ReactElement } from 'react';
+import { useEffect, useState, type ReactElement } from 'react';
 import { Menu, X } from 'lucide-react';
 import { buildWhatsappUrl, getVisibleNavLinks, siteConfig } from '../siteConfig';
 import { WhatsappIcon } from './WhatsappIcon';
@@ -10,8 +10,18 @@ interface HeaderProps {
 
 export function Header({ activeSection, onNavigate }: HeaderProps): ReactElement {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const whatsappUrl = buildWhatsappUrl();
   const navLinks = getVisibleNavLinks();
+
+  useEffect(() => {
+    const onScroll = () => {
+      setScrolled(window.scrollY > 16);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   const handleNavClick = (href: string) => {
     setMobileMenuOpen(false);
@@ -19,7 +29,13 @@ export function Header({ activeSection, onNavigate }: HeaderProps): ReactElement
   };
 
   return (
-    <header className="sticky top-0 z-40 bg-[#F5F0E8]/95 backdrop-blur-sm border-b border-[#E5DFD3]">
+    <header
+      className={`sticky top-0 z-40 transition-all duration-300 ${
+        scrolled || mobileMenuOpen
+          ? 'bg-[#F5F0E8]/92 backdrop-blur-md border-b border-[#E5DFD3] shadow-[0_4px_20px_rgba(26,26,26,0.05)]'
+          : 'bg-transparent border-b border-transparent'
+      }`}
+    >
       <div className="max-w-[1180px] mx-auto px-5 sm:px-8 h-16 flex items-center justify-between gap-4 lg:gap-8">
         <a
           href="#inicio"
@@ -43,7 +59,7 @@ export function Header({ activeSection, onNavigate }: HeaderProps): ReactElement
                   e.preventDefault();
                   handleNavClick(item.href);
                 }}
-                className={`relative py-1 text-[13px] transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B08D4A] ${
+                className={`relative py-1 text-[13px] transition-colors duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#B08D4A] ${
                   isActive
                     ? 'text-[#1A1A1A] font-semibold'
                     : 'text-[#6B6B6B] hover:text-[#1A1A1A] font-medium'
@@ -52,8 +68,8 @@ export function Header({ activeSection, onNavigate }: HeaderProps): ReactElement
                 {item.label}
                 <span
                   aria-hidden="true"
-                  className={`absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-[#B08D4A] transition-opacity duration-150 ${
-                    isActive ? 'opacity-100' : 'opacity-0'
+                  className={`absolute left-0 right-0 -bottom-0.5 h-[2px] rounded-full bg-[#B08D4A] transition-transform duration-300 origin-left ${
+                    isActive ? 'scale-x-100' : 'scale-x-0'
                   }`}
                 />
               </a>
@@ -66,7 +82,7 @@ export function Header({ activeSection, onNavigate }: HeaderProps): ReactElement
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 text-[13px] font-medium text-[#FAF8F3] bg-[#B08D4A] hover:bg-[#9A7A3E] rounded-lg shadow-xs transition-colors duration-150 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]"
+            className="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 text-[13px] font-medium text-[#FAF8F3] bg-[#B08D4A] hover:bg-[#9A7A3E] hover:-translate-y-0.5 hover:shadow-md rounded-lg shadow-xs transition-all duration-200 whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#1A1A1A]"
           >
             <WhatsappIcon className="w-4 h-4 shrink-0" />
             <span>Agendar pelo WhatsApp</span>

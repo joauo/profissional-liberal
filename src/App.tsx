@@ -9,16 +9,19 @@ import { HeroSection } from './components/HeroSection';
 import { HowItWorksSection } from './components/HowItWorksSection';
 import { ServicesSection } from './components/ServicesSection';
 import { TestimonialsSection } from './components/TestimonialsSection';
-import { activePreset, getVisibleNavLinks, siteConfig } from './siteConfig';
+import { getLocalizacaoResumo, getVisibleNavLinks, siteConfig } from './siteConfig';
 
 export default function App(): ReactElement {
   const [activeSection, setActiveSection] = useState<string>('inicio');
 
   useEffect(() => {
-    const pageTitle = `${siteConfig.nome} | ${activePreset.profissaoLabel} em ${siteConfig.localizacaoResumo}`;
+    const localizacao = getLocalizacaoResumo();
+    const pageTitle = `${siteConfig.nome} | ${siteConfig.profissao} em ${localizacao}`;
     document.title = pageTitle;
 
-    const descriptionText = `${activePreset.subtituloHero} Atendimento com ${siteConfig.nome} (${siteConfig.registro}) em ${siteConfig.localizacaoResumo}.`;
+    const registroSuffix = siteConfig.registro.trim() ? ` (${siteConfig.registro})` : '';
+    const descriptionText = `${siteConfig.subtituloHero} Atendimento com ${siteConfig.nome}${registroSuffix} em ${localizacao}.`;
+
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
       metaDesc.setAttribute('content', descriptionText);
@@ -76,7 +79,7 @@ export default function App(): ReactElement {
         <AboutSection />
         <ServicesSection />
         <HowItWorksSection />
-        {activePreset.mostrarDepoimentos && <TestimonialsSection />}
+        {siteConfig.mostrarDepoimentos && <TestimonialsSection />}
         <FaqSection />
         <ContactSection />
       </main>
